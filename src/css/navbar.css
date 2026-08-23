@@ -1,0 +1,95 @@
+.home-navbar {
+  width: 100%;
+  height: 82px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  background: #8b8b8b;
+  border-bottom: 1px solid #6f6f6f;
+}
+
+.navbar-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo {
+  width: 150px;
+  height: 50px;
+  object-fit: contain;
+  display: block;
+}
+
+.navbar-menu {
+  align-items: center;
+  gap: 38px;
+}
+
+.home-navbar a {
+  text-decoration: none;
+}
+
+.home-navbar .hover-line {
+  position: relative;
+}
+
+.home-navbar .hover-line a {
+  color: #1e1e1e;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.home-navbar .hover-line a:hover {
+  color: #c9a84c;
+}
+
+.home-navbar .hover-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 1px;
+  background: #c9a84c;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease-in-out;
+}
+
+.home-navbar .hover-line:hover::after {
+  transform: scaleX(1);
+}
+
+.home-navbar .login-button {
+  min-width: 76px;
+  height: 48px;
+  padding: 0 18px;
+  border: 1px solid #c9a84c;
+  border-radius: 0;
+  background: transparent;
+  color: #c9a84c;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+.home-navbar .login-button:hover {
+  background: #c9a84c;
+  color: #080808;
+  box-shadow: none;
+}
+
+.home-navbar .user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
