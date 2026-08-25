@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Box, Button, Container, Stack } from "@mui/material";
 import "../../../css/other.css";
 
@@ -6,20 +6,20 @@ export function OtherNavbar() {
   return (
     <header className="other-navbar">
       <Container className="other-navbar-container">
-        <NavLink to="/">
+        <Link to="/">
           <img
             className="other-navbar-logo"
             src="/icons/zayn-logo.png"
             alt="ZAYN"
           />
-        </NavLink>
+        </Link>
 
         <Stack direction="row" className="other-navbar-menu">
-          <NavLink to="/products">NEW COLLECTION</NavLink>
-          <NavLink to="/products">SUITS</NavLink>
-          <NavLink to="/products">T-SHIRTS</NavLink>
-          <NavLink to="/products">TROUSERS</NavLink>
-          <NavLink to="/products">ACCESSORIES</NavLink>
+          <Link to="/products">NEW COLLECTION</Link>
+          <Link to="/products">SUITS</Link>
+          <Link to="/products">T-SHIRTS</Link>
+          <Link to="/products">TROUSERS</Link>
+          <Link to="/products">ACCESSORIES</Link>
 
           <button className="other-search" aria-label="Search">
             <svg
@@ -35,7 +35,7 @@ export function OtherNavbar() {
             </svg>
           </button>
 
-          <NavLink to="/member-page">MY PAGE</NavLink>
+          <Link to="/member-page">MY PAGE</Link>
 
           <button className="other-basket" aria-label="Basket">
             <svg

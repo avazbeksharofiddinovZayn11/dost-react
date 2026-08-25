@@ -1,6 +1,6 @@
 import React from "react";
 import Statistics from "./ServiceFeatures";
-import PopularDishes from "./PopularDishes";
+import PopularDishes from "./FeaturedStyles";
 import NewDishes from "./NewDishes";
 import Advertisement from "./Advertisement";
 import ActiveUsers from "./ActiveUsers";
