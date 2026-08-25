@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Box, Button, Container, Stack } from "@mui/material";
+import Basket from "./Basket";
 
 const heroImages = [
   "/img/foto.jpeg",
@@ -94,22 +95,7 @@ export function HomeNavbar() {
             <NavLink to="/member-page">MY PAGE</NavLink>
           </Box>
 
-          <Box className="basket-button">
-            <button aria-label="Basket">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              >
-                <path d="M6 8h12l1 13H5L6 8Z" />
-                <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-              </svg>
-              <span>0</span>
-            </button>
-          </Box>
+          <Basket />
 
           <Button className="login-button">SIGN IN</Button>
         </Stack>
