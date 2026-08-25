@@ -1,5 +1,5 @@
 import React from "react";
-import Statistics from "./Statistics";
+import Statistics from "./ServiceFeatures";
 import PopularDishes from "./PopularDishes";
 import NewDishes from "./NewDishes";
 import Advertisement from "./Advertisement";
