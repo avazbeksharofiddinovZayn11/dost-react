@@ -336,3 +336,25 @@
     height: 400px;
   }
 }
+
+.clothing-rating {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.clothing-rating .MuiRating-root {
+  color: #f8c264;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.clothing-rating > span {
+  position: relative;
+  top: 1px;
+  font-size: 13px;
+  line-height: 1;
+  color: #555;
+}

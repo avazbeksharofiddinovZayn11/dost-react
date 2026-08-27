@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Box, Container, Stack } from "@mui/material";
+import Rating from "@mui/material/Rating";
+import StarIcon from "@mui/icons-material/Star";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { useHistory } from "react-router-dom";
@@ -10,6 +12,7 @@ const list = [
     productName: "Classic Jacket",
     category: "JACKETS",
     price: 120,
+    rating: 4.5,
     imagePath: "/img/jacket.jpeg",
   },
   {
@@ -17,6 +20,7 @@ const list = [
     productName: "Modern T-Shirt",
     category: "T-SHIRTS",
     price: 45,
+    rating: 4,
     imagePath: "/img/t-shirt.jpeg",
   },
   {
@@ -24,6 +28,7 @@ const list = [
     productName: "Tailored Trousers",
     category: "TROUSERS",
     price: 85,
+    rating: 4.5,
     imagePath: "/img/shim.jpeg",
   },
   {
@@ -31,6 +36,7 @@ const list = [
     productName: "Street Style",
     category: "NEW COLLECTION",
     price: 95,
+    rating: 5,
     imagePath: "/img/hoodiee.jpeg",
   },
   {
@@ -38,6 +44,7 @@ const list = [
     productName: "Essential Fit",
     category: "EVERYDAY",
     price: 110,
+    rating: 4,
     imagePath: "/img/nike.jpeg",
   },
   {
@@ -45,6 +52,7 @@ const list = [
     productName: "Modern Look",
     category: "ACCESSORIES",
     price: 60,
+    rating: 4.5,
     imagePath: "/img/acses.jpeg",
   },
   {
@@ -52,6 +60,7 @@ const list = [
     productName: "Modern Jeans",
     category: "JEANS",
     price: 75,
+    rating: 4,
     imagePath: "/img/jeans.jpeg",
   },
 ];
@@ -138,19 +147,34 @@ export default function PopularDishes() {
                       src={item.imagePath}
                       alt={item.productName}
                     />
+                  </Box>
 
-                    <Box className="clothing-overlay">
-                      <Box className="clothing-category">
-                        {item.category}
-                      </Box>
+                  <Box className="clothing-info">
+                    <Box className="clothing-category">
+                      {item.category}
+                    </Box>
 
-                      <Box className="clothing-name">
-                        {item.productName}
-                      </Box>
+                    <Box className="clothing-name">
+                      {item.productName}
+                    </Box>
 
-                      <Box className="clothing-price">
-                        ${item.price}
-                      </Box>
+                    <Box className="clothing-rating">
+                      <Rating
+                        value={item.rating}
+                        precision={0.5}
+                        readOnly
+                        size="small"
+                        icon={<StarIcon fontSize="inherit" />}
+                        emptyIcon={
+                          <StarIcon fontSize="inherit" />
+                        }
+                      />
+
+                      <span>{item.rating}</span>
+                    </Box>
+
+                    <Box className="clothing-price">
+                      ${item.price}
                     </Box>
                   </Box>
                 </Box>
