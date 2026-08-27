@@ -4,7 +4,6 @@ import FeaturedStyles from "./FeaturedStyles";
 import ShopByCategory from "./ShopByCategory";
 import SetCollection from "./SetCollection";
 import SaleProdutc from "./SaleProdutc";
-import Events from "./Events";
 import { Divider } from "@mui/material";
 
 export default function HomePage() {
@@ -35,8 +34,6 @@ export default function HomePage() {
       <Divider
         sx={{ width: "100%", height: "1px", backgroundColor: "#d2d0cb" }}
       />
-
-      <Events />
     </div>
   );
 }

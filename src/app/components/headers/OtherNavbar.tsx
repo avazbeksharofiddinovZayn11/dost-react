@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
 import { Box, Button, Container, Stack } from "@mui/material";
-import "../../../css/other.css";
 
-export function OtherNavbar() {
+export default function OtherNavbar() {
   return (
     <header className="other-navbar">
-      <Container className="other-navbar-container">
-        <Link to="/">
+      <Container maxWidth={false} className="other-navbar-container">
+        <Link to="/" className="other-navbar-brand">
           <img
             className="other-navbar-logo"
             src="/icons/zayn-logo.png"
@@ -15,13 +14,14 @@ export function OtherNavbar() {
         </Link>
 
         <Stack direction="row" className="other-navbar-menu">
-          <Link to="/products">NEW COLLECTION</Link>
-          <Link to="/products">SUITS</Link>
-          <Link to="/products">T-SHIRTS</Link>
-          <Link to="/products">TROUSERS</Link>
-          <Link to="/products">ACCESSORIES</Link>
+          <Link to="/">HOME</Link>
+          <Link to="/products">PRODUCTS</Link>
+          <Link to="/orders">ORDERS</Link>
+          <Link to="/about">ABOUT US</Link>
+        </Stack>
 
-          <button className="other-search" aria-label="Search">
+        <Stack direction="row" className="other-navbar-actions">
+          <button className="other-navbar-icon" aria-label="Search">
             <svg
               width="19"
               height="19"
@@ -37,7 +37,7 @@ export function OtherNavbar() {
 
           <Link to="/member-page">MY PAGE</Link>
 
-          <button className="other-basket" aria-label="Basket">
+          <button className="other-navbar-basket" aria-label="Basket">
             <svg
               width="20"
               height="20"

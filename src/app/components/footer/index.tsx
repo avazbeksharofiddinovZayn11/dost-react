@@ -4,55 +4,78 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import MusicNoteIcon from "@mui/icons-material/MusicNote";
 
-export function Footer() {
+export default function Footer() {
   return (
-    <footer className='footer'>
-      <Container className='footer-container'>
-        <Box className='footer-top'>
-          <Box className='footer-brand'>
-            <NavLink to='/' className='footer-logo-link'>
+    <footer className="footer">
+      <Container className="footer-container">
+        <Box className="footer-top">
+          <Box className="footer-brand">
+            <NavLink to="/" className="footer-logo-link">
               <img
-                src='/icons/zayn-logo.png'
-                alt='ZAYN'
-                className='footer-logo'
+                src="/icons/zayn-logo.png"
+                alt="ZAYN"
+                className="footer-logo"
               />
             </NavLink>
 
-            <p className='footer-description'>
+            <p className="footer-description">
               Discover your style.
               <br />
               Define your ZAYN.
             </p>
           </Box>
 
-          <Box className='footer-links'>
-            <Box className='footer-column'>
-              <h4>Explore</h4>
-              <NavLink to='/'>Home</NavLink>
-              <NavLink to='/products'>Products</NavLink>
-              <NavLink to='/orders'>Orders</NavLink>
+          <Box className="footer-links">
+            <Box className="footer-column">
+              <h4>SHOP</h4>
+              <NavLink to="/products">New Collection</NavLink>
+              <NavLink to="/products">Suits</NavLink>
+              <NavLink to="/products">T-Shirts</NavLink>
+              <NavLink to="/products">Trousers</NavLink>
+              <NavLink to="/products">Accessories</NavLink>
             </Box>
 
-            <Box className='footer-column'>
-              <h4>Support</h4>
-              <NavLink to='/help'>Help</NavLink>
-              <NavLink to='/contact'>Contact</NavLink>
+            <Box className="footer-column">
+              <h4>HELP</h4>
+              <NavLink to="/help">Contact</NavLink>
+              <NavLink to="/help">FAQ</NavLink>
+              <NavLink to="/help">Shipping</NavLink>
+              <NavLink to="/help">Returns</NavLink>
             </Box>
 
-            <Box className='footer-column'>
-              <h4>Follow us</h4>
+            <Box className="footer-column">
+              <h4>ACCOUNT</h4>
+              <NavLink to="/member-page">My Page</NavLink>
+              <NavLink to="/orders">Orders</NavLink>
+              <NavLink to="/products">Wishlist</NavLink>
+            </Box>
 
-              <a href='https://instagram.com' target='_blank' rel='noreferrer'>
+            <Box className="footer-column">
+              <h4>FOLLOW US</h4>
+
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <InstagramIcon />
                 Instagram
               </a>
 
-              <a href='https://facebook.com' target='_blank' rel='noreferrer'>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <FacebookIcon />
                 Facebook
               </a>
 
-              <a href='https://tiktok.com' target='_blank' rel='noreferrer'>
+              <a
+                href="https://tiktok.com"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <MusicNoteIcon />
                 TikTok
               </a>
@@ -60,12 +83,12 @@ export function Footer() {
           </Box>
         </Box>
 
-        <Box className='footer-bottom'>
+        <Box className="footer-bottom">
           <p>© 2026 ZAYN. All rights reserved.</p>
 
-          <Box className='footer-policy'>
-            <a href='#'>Privacy Policy</a>
-            <a href='#'>Terms of Service</a>
+          <Box className="footer-policy">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
           </Box>
         </Box>
       </Container>
