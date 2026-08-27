@@ -2,7 +2,7 @@ import React from "react";
 import Statistics from "./ServiceFeatures";
 import PopularDishes from "./FeaturedStyles";
 import NewDishes from "./ShopByCategory";
-import Advertisement from "./Advertisement";
+import SetCollection from "./SetCollection";
 import ActiveUsers from "./ActiveUsers";
 import Events from "./Events";
 
@@ -12,7 +12,7 @@ export default function HomePage() {
     <Statistics />
     <PopularDishes />
     <NewDishes />
-    <Advertisement />
+    <SetCollection />
     <ActiveUsers />
     <Events />
   </div>

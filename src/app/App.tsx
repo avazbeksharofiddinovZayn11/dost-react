@@ -12,6 +12,8 @@ import "../css/navbar.css";
 import "../css/footer.css";
 import "../css/home.css";
 import "../css/category.css";
+import "../css/set-collec.css";
+
 
 
 function App() {
