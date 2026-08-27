@@ -1,0 +1,141 @@
+.sale-frame {
+  width: 100%;
+  padding: 65px 0;
+  background: #f5f3ef;
+}
+
+.sale-header {
+  margin-bottom: 28px;
+}
+
+.sale-label {
+  margin-bottom: 7px;
+  color: #8b6727;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.3px;
+}
+
+.sale-title {
+  color: #171717;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.sale-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.sale-card {
+  cursor: pointer;
+  min-width: 0;
+}
+
+.sale-image {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background: #d8d5cf;
+}
+
+.sale-image::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 35%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.32),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.sale-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.sale-card:hover .sale-image img {
+  transform: scale(1.04);
+}
+
+.sale-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 5px 7px;
+  background: #79a735;
+  color: #fff;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.sale-info {
+  padding: 10px 2px 0;
+}
+
+.sale-name {
+  color: #202020;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sale-price {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 5px;
+  color: #542626;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sale-price span {
+  color: #888;
+  font-size: 10px;
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+@media (max-width: 1200px) {
+  .sale-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sale-image {
+    height: 300px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sale-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .sale-image {
+    height: 280px;
+  }
+}
+
+@media (max-width: 400px) {
+  .sale-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sale-image {
+    height: 350px;
+  }
+}

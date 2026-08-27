@@ -1,44 +1,3 @@
-.static-frame {
-  width: 100%;
-  padding: 50px 0;
-  background: #d4d4d5;
-}
-
-.static-frame .info {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: center;
-  gap: 30px;
-}
-
-.static-box {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.static-icon {
-  width: 42px;
-  height: 42px;
-  color: #171717;
-  flex-shrink: 0;
-}
-
-.static-num {
-  color: #171717;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1.4;
-}
-
-.static-txt {
-  margin-top: 5px;
-  color: #444;
-  font-size: 12px;
-  line-height: 1.4;
-}
-
 .popular-dishes-frame {
   width: 100%;
   padding: 80px 0;
@@ -234,10 +193,6 @@
   .slider-arrow-right {
     right: -15px;
   }
-
-  .static-frame .info {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 900px) {
@@ -268,32 +223,6 @@
 }
 
 @media (max-width: 600px) {
-  .static-frame {
-    padding: 30px 0;
-  }
-
-  .static-frame .info {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .static-box {
-    gap: 15px;
-  }
-
-  .static-icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  .static-num {
-    font-size: 12px;
-  }
-
-  .static-txt {
-    font-size: 11px;
-  }
-
   .popular-dishes-frame {
     padding: 55px 0;
   }
