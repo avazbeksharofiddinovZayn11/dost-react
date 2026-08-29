@@ -1,5 +1,5 @@
 import { Box, Container, Stack } from "@mui/material";
-import { NavLink, useHistory } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 
 const sets = [
   {
@@ -29,8 +29,6 @@ const sets = [
 ];
 
 export default function SetCollection() {
-  const history = useHistory();
-
   return (
     <section className="set-collection">
       <Container>
@@ -44,24 +42,14 @@ export default function SetCollection() {
               SET COLLECTION
             </Box>
           </Box>
-
-          <NavLink
-            to="/products"
-            className="set-view-all"
-          >
-            VIEW ALL
-            <span>→</span>
-          </NavLink>
         </Stack>
 
         <Box className="set-grid">
           {sets.map((set) => (
-            <Box
+            <Link
               key={set.id}
+              to={`/products`}
               className="set-card"
-              onClick={() =>
-                history.push(`/products/${set.id}`)
-              }
             >
               <Box
                 className="set-image"
@@ -84,8 +72,18 @@ export default function SetCollection() {
                   <span>→</span>
                 </Box>
               </Box>
-            </Box>
+            </Link>
           ))}
+        </Box>
+
+        <Box className="set-view-all-wrapper">
+          <NavLink
+            to="/products?category=sets"
+            className="set-view-all"
+          >
+            VIEW ALL
+            <span>→</span>
+          </NavLink>
         </Box>
       </Container>
     </section>

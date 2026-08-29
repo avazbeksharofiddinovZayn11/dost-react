@@ -11,7 +11,7 @@
 .sale-label {
   margin-bottom: 7px;
   color: #8b6727;
-  font-size: 9px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 2.3px;
 }
@@ -31,8 +31,10 @@
 
 .sale-card {
   cursor: pointer;
-  min-width: 0;
+  min-width: 11;
+  text-decoration: none;
 }
+
 
 .sale-image {
   position: relative;
@@ -87,7 +89,7 @@
 }
 
 .sale-name {
-  color: #202020;
+  color: #060606;
   font-size: 12px;
   font-weight: 600;
 }
@@ -97,7 +99,7 @@
   align-items: center;
   gap: 7px;
   margin-top: 5px;
-  color: #542626;
+  color: #050505;
   font-size: 12px;
   font-weight: 700;
 }
@@ -138,4 +140,39 @@
   .sale-image {
     height: 350px;
   }
+}
+
+.sale-view-all-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+.sale-view-all {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #171717;
+  color: #171717;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: 0.3s;
+}
+
+.sale-view-all span {
+  display: inline-block;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.sale-view-all:hover {
+  color: #8b6727;
+  border-color: #8b6727;
+}
+
+.sale-view-all:hover span {
+  transform: translateX(6px);
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Box, Container } from "@mui/material";
-import { useHistory } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const saleProducts = [
   {
@@ -103,11 +103,11 @@ const saleProducts = [
 
 function SaleProdutc() {
   const shuffled = [...saleProducts].sort(() => Math.random() - 0.5);
+
   return shuffled.slice(0, 6);
 }
 
 export default function Sale() {
-  const history = useHistory();
   const [products, setProducts] = useState(SaleProdutc);
 
   useEffect(() => {
@@ -122,21 +122,31 @@ export default function Sale() {
     <div className="sale-frame">
       <Container>
         <Box className="sale-header">
-          <Box className="sale-label">SPECIAL OFFERS</Box>
-          <Box className="sale-title">SALE</Box>
+          <Box>
+            <Box className="sale-label">
+              ZAYN COLLECTION
+            </Box>
+
+            <Box className="sale-title">
+              SALE
+            </Box>
+          </Box>
         </Box>
 
         <Box className="sale-grid">
           {products.map((product) => (
-            <Box
+            <Link
+              to={`/products`}
               className="sale-card"
               key={product.id}
-              onClick={() => history.push(`/products/${product.id}`)}
             >
               <Box className="sale-image">
-                <img src={product.image} alt={product.name} />
+                <img
+                  src={product.image}
+                  alt={product.name}
+                />
 
-                <Box className="sale-dark"></Box>
+                <Box className="sale-dark" />
 
                 <Box className="sale-badge">
                   {product.discount}
@@ -144,15 +154,27 @@ export default function Sale() {
               </Box>
 
               <Box className="sale-info">
-                <Box className="sale-name">{product.name}</Box>
+                <Box className="sale-name">
+                  {product.name}
+                </Box>
 
                 <Box className="sale-price">
                   <span>${product.oldPrice}</span>
                   ${product.price}
                 </Box>
               </Box>
-            </Box>
+            </Link>
           ))}
+        </Box>
+
+        <Box className="sale-view-all-wrapper">
+          <Link
+            to="/products?sale=true"
+            className="sale-view-all"
+          >
+            VIEW ALL
+            <span>→</span>
+          </Link>
         </Box>
       </Container>
     </div>

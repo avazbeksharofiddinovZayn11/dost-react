@@ -285,3 +285,8 @@
     height: 400px;
   }
 }
+
+.clothing-card {
+  text-decoration: none;
+  color: inherit;
+}

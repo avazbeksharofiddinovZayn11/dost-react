@@ -149,7 +149,6 @@ export default function Products() {
         <Box className="products-header">
           <Box className="products-label">ZAYN COLLECTION</Box>
 
-          <Box className="products-title">MEN'S COLLECTION</Box>
 
           <Box className="products-subtitle">
             Discover your everyday style

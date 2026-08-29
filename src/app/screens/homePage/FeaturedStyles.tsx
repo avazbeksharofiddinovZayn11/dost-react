@@ -4,7 +4,7 @@ import Rating from "@mui/material/Rating";
 import StarIcon from "@mui/icons-material/Star";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
-import { useHistory } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const list = [
   {
@@ -67,7 +67,6 @@ const list = [
 
 export default function PopularDishes() {
   const sliderRef = useRef<HTMLDivElement>(null);
-  const history = useHistory();
 
   const nextSlide = () => {
     sliderRef.current?.scrollBy({
@@ -135,12 +134,10 @@ export default function PopularDishes() {
 
             <Box className="cards-frame" ref={sliderRef}>
               {list.map((item) => (
-                <Box
+                <Link
+                  to={`/products`}
                   className="clothing-card"
                   key={item.id}
-                  onClick={() =>
-                    history.push(`/products/${item.id}`)
-                  }
                 >
                   <Box className="clothing-image">
                     <img
@@ -177,7 +174,7 @@ export default function PopularDishes() {
                       ${item.price}
                     </Box>
                   </Box>
-                </Box>
+                </Link>
               ))}
             </Box>
 
