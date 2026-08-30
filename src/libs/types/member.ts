@@ -1,10 +1,7 @@
-import { ObjectId } from "mongoose";
-import { MemberStatus, MemberType } from "../enums/member.enum.js";
-import { Request } from "express";
-import { Session } from "express-session";
+import { MemberStatus, MemberType } from "../enums/member.enum";
 
 export interface Member {
-_id: ObjectId;
+_id: string;
 memberType: MemberType;
 memberStatus: MemberStatus;
 memberNick: string;
@@ -37,9 +34,6 @@ export interface LoginInput {
 }
 
 export interface MemberUpdateInput {
-_id: ObjectId;
-memberType?: MemberType;
-memberStatus?: MemberStatus;
 memberNick?: string;
 memberPhone?: string;
 memberPassword?: string;
@@ -48,15 +42,3 @@ memberDesc?: string;
 memberImage?: string;
 }
 
-export interface ExtendedRequest extends Request {
-  member: Member;
-  file: Express.Multer.File;
-  files: Express.Multer.File[];
-}
-
-export interface AdminRequest extends Request {
-  member: Member;
-  session: Session & { member: Member };
-  file: Express.Multer.File;
-  files: Express.Multer.File[];
-}
