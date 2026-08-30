@@ -23,7 +23,9 @@ export default function ShopByCategory() {
   const [page, setPage] = useState(0);
 
   const itemsPerPage = 4;
-  const totalPages = Math.ceil(categories.length / itemsPerPage);
+  const totalPages = Math.ceil(
+    categories.length / itemsPerPage
+  );
 
   const currentCategories = categories.slice(
     page * itemsPerPage,
@@ -57,6 +59,7 @@ export default function ShopByCategory() {
 
         <Box className="category-slider">
           <button
+            type="button"
             className="category-arrow category-arrow-left"
             onClick={previousPage}
             disabled={page === 0}
@@ -94,6 +97,7 @@ export default function ShopByCategory() {
           </Box>
 
           <button
+            type="button"
             className="category-arrow category-arrow-right"
             onClick={nextPage}
             disabled={page === totalPages - 1}

@@ -66,46 +66,7 @@ const list = [
 ];
 
 export default function FeaturedStyles() {
-  const sliderRef = useRef<HTMLDivElement>(null);
 
-  const nextSlide = () => {
-    sliderRef.current?.scrollBy({
-      left: 320,
-      behavior: "smooth",
-    });
-  };
-
-  const previousSlide = () => {
-    sliderRef.current?.scrollBy({
-      left: -320,
-      behavior: "smooth",
-    });
-  };
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (!sliderRef.current) return;
-
-      const slider = sliderRef.current;
-
-      if (
-        slider.scrollLeft + slider.clientWidth >=
-        slider.scrollWidth - 10
-      ) {
-        slider.scrollTo({
-          left: 0,
-          behavior: "smooth",
-        });
-      } else {
-        slider.scrollBy({
-          left: 320,
-          behavior: "smooth",
-        });
-      }
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <div className="featured-frame">
@@ -127,14 +88,14 @@ export default function FeaturedStyles() {
             <button
               className="featured-arrow featured-arrow-left"
               aria-label="Previous"
-              onClick={previousSlide}
+
             >
               <ArrowBackIosNewIcon />
             </button>
 
             <Box
               className="featured-cards"
-              ref={sliderRef}
+
             >
               {list.map((item) => (
                 <Link
@@ -186,7 +147,6 @@ export default function FeaturedStyles() {
             <button
               className="featured-arrow featured-arrow-right"
               aria-label="Next"
-              onClick={nextSlide}
             >
               <ArrowForwardIosIcon />
             </button>

@@ -70,7 +70,7 @@ export default function OtherNavbar() {
             </button>
 
             <Button className="other-login">
-              SIGN IN
+              Login
             </Button>
           </Stack>
         </Stack>

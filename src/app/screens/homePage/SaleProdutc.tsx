@@ -1,6 +1,4 @@
-import { useEffect, useState } from "react";
 import { Box, Container } from "@mui/material";
-import { Link } from "react-router-dom";
 
 const saleProducts = [
   {
@@ -101,23 +99,7 @@ const saleProducts = [
   },
 ];
 
-function SaleProdutc() {
-  const shuffled = [...saleProducts].sort(() => Math.random() - 0.5);
-
-  return shuffled.slice(0, 6);
-}
-
-export default function Sale() {
-  const [products, setProducts] = useState(SaleProdutc);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setProducts(SaleProdutc());
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, []);
-
+export default function SaleProduct() {
   return (
     <div className="sale-frame">
       <Container>
@@ -134,11 +116,10 @@ export default function Sale() {
         </Box>
 
         <Box className="sale-grid">
-          {products.map((product) => (
-            <Link
-              to={`/products`}
-              className="sale-card"
+          {saleProducts.map((product) => (
+            <Box
               key={product.id}
+              className="sale-card"
             >
               <Box className="sale-image">
                 <img
@@ -159,22 +140,25 @@ export default function Sale() {
                 </Box>
 
                 <Box className="sale-price">
-                  <span>${product.oldPrice}</span>
+                  <span>
+                    ${product.oldPrice}
+                  </span>
+
                   ${product.price}
                 </Box>
               </Box>
-            </Link>
+            </Box>
           ))}
         </Box>
 
         <Box className="sale-view-all-wrapper">
-          <Link
-            to="/products?sale=true"
+          <button
+            type="button"
             className="sale-view-all"
           >
             VIEW ALL
             <span>→</span>
-          </Link>
+          </button>
         </Box>
       </Container>
     </div>

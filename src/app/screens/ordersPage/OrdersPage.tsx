@@ -1,0 +1,180 @@
+import { Box, Container, Stack } from "@mui/material";
+import ShippingPage from "./ShippingPage";
+import PaymentPage from "./PaymentPage";
+import ReviewPage from "./ReviewPage";
+import Confirmation from "./Confirmation";
+import "../../../css/order.css";
+
+export default function OrdersPage() {
+  return (
+    <div className="order-page">
+      <Container className="order-container">
+        <Stack className="order-left">
+          <div className="order-heading">
+            <span>ZAYN ORDER</span>
+
+            <h1>CHECKOUT</h1>
+
+            <p>
+              Complete your order step by step
+            </p>
+          </div>
+
+          <div className="order-steps">
+            <div className="order-step active">
+              <div className="order-step-number">
+                1
+              </div>
+
+              <span>SHIPPING</span>
+            </div>
+
+            <div className="order-step">
+              <div className="order-step-number">
+                2
+              </div>
+
+              <span>PAYMENT</span>
+            </div>
+
+            <div className="order-step">
+              <div className="order-step-number">
+                3
+              </div>
+
+              <span>REVIEW</span>
+            </div>
+
+            <div className="order-step">
+              <div className="order-step-number">
+                4
+              </div>
+
+              <span>CONFIRMATION</span>
+            </div>
+          </div>
+
+          <ShippingPage />
+
+          <PaymentPage />
+
+          <ReviewPage />
+
+          <Confirmation />
+        </Stack>
+
+        <Stack className="order-right">
+          <Box className="order-info-box">
+            <div className="order-box-heading">
+              <span>ORDER</span>
+
+              <h2>ORDER SUMMARY</h2>
+            </div>
+
+            <div className="summary-products">
+              <div className="summary-product">
+                <img
+                  src="/img/jacket.jpeg"
+                  alt="Classic Jacket"
+                />
+
+                <div>
+                  <span>JACKETS</span>
+
+                  <strong>
+                    Classic Jacket
+                  </strong>
+
+                  <small>
+                    1 × $120
+                  </small>
+                </div>
+
+                <b>$120</b>
+              </div>
+
+              <div className="summary-product">
+                <img
+                  src="/img/t-shirt.jpeg"
+                  alt="Modern T-Shirt"
+                />
+
+                <div>
+                  <span>T-SHIRTS</span>
+
+                  <strong>
+                    Modern T-Shirt
+                  </strong>
+
+                  <small>
+                    1 × $45
+                  </small>
+                </div>
+
+                <b>$45</b>
+              </div>
+            </div>
+
+            <div className="order-summary-row">
+              <span>SUBTOTAL</span>
+
+              <strong>$165.00</strong>
+            </div>
+
+            <div className="order-summary-row">
+              <span>DELIVERY</span>
+
+              <strong>$5.00</strong>
+            </div>
+
+            <div className="order-summary-row">
+              <span>DISCOUNT</span>
+
+              <strong className="discount-text">
+                $0.00
+              </strong>
+            </div>
+
+            <div className="order-summary-line" />
+
+            <div className="order-summary-total">
+              <span>TOTAL</span>
+
+              <strong>$170.00</strong>
+            </div>
+          </Box>
+
+          <Box className="order-info-box">
+            <div className="order-box-heading">
+              <span>DELIVERY</span>
+
+              <h2>DELIVERY DETAILS</h2>
+            </div>
+
+            <div className="order-side-info">
+              <span>SHIPPING ADDRESS</span>
+
+              <strong>
+                123 Main Street,
+                <br />
+                Busan, South Korea
+              </strong>
+            </div>
+
+            <div className="order-side-info">
+              <span>DELIVERY METHOD</span>
+
+              <strong>
+                STANDARD DELIVERY
+              </strong>
+
+              <small>
+                3–5 DAYS
+              </small>
+            </div>
+          </Box>
+        </Stack>
+      </Container>
+    </div>
+  );
+}

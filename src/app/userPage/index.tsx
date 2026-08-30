@@ -6,30 +6,8 @@ import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import SecurityOutlinedIcon from "@mui/icons-material/SecurityOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { NavLink } from "react-router-dom";
-import { useState } from "react";
-import { Settings } from "./Settings";
-import type { ProfileData } from "./Settings";
 
 export default function UserPage() {
-  const [profile, setProfile] = useState<ProfileData>({
-    memberNick: "",
-    memberPhone: "",
-    memberAddress: "",
-    memberDesc: "",
-    memberImage: "",
-  });
-
-  const handleProfileChange = (
-    data: ProfileData
-  ) => {
-    setProfile(data);
-  };
-
-  const firstLetter =
-    profile.memberNick.trim().charAt(0).toUpperCase() ||
-    "Z";
-
   return (
     <div className="user-page">
       <Container className="user-page-container">
@@ -47,22 +25,10 @@ export default function UserPage() {
           <aside className="account-sidebar">
             <div className="sidebar-profile">
               <div className="sidebar-avatar">
-                {profile.memberImage ? (
-                  <img
-                    src={profile.memberImage}
-                    alt={
-                      profile.memberNick ||
-                      "Profile"
-                    }
-                  />
-                ) : (
-                  <span>{firstLetter}</span>
-                )}
+                <span>Z</span>
               </div>
 
-              <h2>
-                {profile.memberNick || "USERNAME"}
-              </h2>
+              <h2>USERNAME</h2>
 
               <span className="sidebar-role">
                 USER
@@ -71,72 +37,51 @@ export default function UserPage() {
               <div className="sidebar-profile-info">
                 <div className="sidebar-profile-field">
                   <span>PHONE NUMBER</span>
-
-                  <p>
-                    {profile.memberPhone ||
-                      "No phone number"}
-                  </p>
+                  <p>No phone number</p>
                 </div>
 
                 <div className="sidebar-profile-field">
                   <span>ADDRESS</span>
-
-                  <p>
-                    {profile.memberAddress ||
-                      "No address"}
-                  </p>
+                  <p>No address</p>
                 </div>
 
                 <div className="sidebar-profile-field">
                   <span>ABOUT YOU</span>
-
-                  <p>
-                    {profile.memberDesc ||
-                      "No description"}
-                  </p>
+                  <p>No description</p>
                 </div>
               </div>
             </div>
 
             <nav className="sidebar-menu">
-              <NavLink
-                exact
-                to="/member-page"
-                className={({ isActive }) =>
-                  `sidebar-menu-item ${
-                    isActive ? "active" : ""
-                  }`
-                }
+              <button
+                type="button"
+                className="sidebar-menu-item active"
               >
                 <PersonOutlineOutlinedIcon />
-
                 <span>Profile</span>
-              </NavLink>
+              </button>
 
-              <NavLink
-                to="/orders"
+              <button
+                type="button"
                 className="sidebar-menu-item"
               >
                 <ShoppingBagOutlinedIcon />
-
                 <span>My Orders</span>
-              </NavLink>
+              </button>
 
-              <NavLink
-                to="/wishlist"
+              <button
+                type="button"
                 className="sidebar-menu-item"
               >
                 <FavoriteBorderOutlinedIcon />
-
                 <span>Wishlist</span>
-              </NavLink>
+              </button>
 
               <button
                 type="button"
                 className="sidebar-menu-item"
               >
                 <SettingsOutlinedIcon />
-
                 <span>Account Settings</span>
               </button>
 
@@ -145,7 +90,6 @@ export default function UserPage() {
                 className="sidebar-menu-item"
               >
                 <SecurityOutlinedIcon />
-
                 <span>Privacy & Security</span>
               </button>
 
@@ -156,7 +100,6 @@ export default function UserPage() {
                 className="sidebar-menu-item logout-item"
               >
                 <LogoutOutlinedIcon />
-
                 <span>Sign Out</span>
               </button>
             </nav>
@@ -164,8 +107,8 @@ export default function UserPage() {
 
           <main className="account-main">
             <div className="account-summary">
-              <NavLink
-                to="/orders"
+              <button
+                type="button"
                 className="summary-card"
               >
                 <div className="summary-icon">
@@ -183,10 +126,10 @@ export default function UserPage() {
                 </div>
 
                 <ChevronRightIcon className="summary-arrow" />
-              </NavLink>
+              </button>
 
-              <NavLink
-                to="/wishlist"
+              <button
+                type="button"
                 className="summary-card"
               >
                 <div className="summary-icon">
@@ -202,7 +145,7 @@ export default function UserPage() {
                 </div>
 
                 <ChevronRightIcon className="summary-arrow" />
-              </NavLink>
+              </button>
             </div>
 
             <div className="personal-card">
@@ -218,12 +161,84 @@ export default function UserPage() {
                 <strong>ZAYN</strong>
               </div>
 
-              <Settings
-                profile={profile}
-                onProfileChange={
-                  handleProfileChange
-                }
-              />
+              <div className="settings">
+                <div className="profile-image-section">
+                  <div className="settings-avatar">
+                    <span>U</span>
+                  </div>
+
+                  <div className="profile-image-info">
+                    <span className="field-title">
+                      PROFILE IMAGE
+                    </span>
+
+                    <p>
+                      JPG, JPEG, PNG formats only
+                    </p>
+
+                    <button
+                      type="button"
+                      className="change-profile-button"
+                    >
+                      CHANGE PROFILE
+                    </button>
+                  </div>
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group full-width">
+                    <label>USERNAME</label>
+
+                    <input
+                      type="text"
+                      value="USERNAME"
+                      readOnly
+                    />
+                  </div>
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>PHONE NUMBER</label>
+
+                    <input
+                      type="text"
+                      value="No phone number"
+                      readOnly
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label>ADDRESS</label>
+
+                    <input
+                      type="text"
+                      value="No address"
+                      readOnly
+                    />
+                  </div>
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group full-width">
+                    <label>ABOUT YOU</label>
+
+                    <textarea
+                      value="No description"
+                      readOnly
+                    />
+                  </div>
+                </div>
+
+                <div className="save-box">
+                  <button
+                    type="button"
+                    className="save-button"
+                  >
+                    SAVE CHANGES
+                  </button>
+                </div>
+              </div>
             </div>
           </main>
         </div>

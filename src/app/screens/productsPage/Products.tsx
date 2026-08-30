@@ -1,9 +1,4 @@
-import { useEffect, useState } from "react";
 import { Box, Container, Rating } from "@mui/material";
-import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import FavoriteIcon from "@mui/icons-material/Favorite";
-import SearchIcon from "@mui/icons-material/Search";
-import { useHistory } from "react-router-dom";
 
 const products = [
   {
@@ -120,160 +115,7 @@ const products = [
   },
 ];
 
-const categories = [
-  "ALL",
-  "NEW COLLECTION",
-  "SUITS",
-  "T-SHIRTS",
-  "TROUSERS",
-  "ACCESSORIES",
-];
-
 export default function Products() {
-  const history = useHistory();
-
-  const [activeCategory, setActiveCategory] =
-    useState("ALL");
-
-  const [sort, setSort] =
-    useState("newest");
-
-  const [search, setSearch] =
-    useState("");
-
-  const [wishlist, setWishlist] = useState<number[]>(
-    () => {
-      try {
-        const saved =
-          localStorage.getItem(
-            "zayn-wishlist"
-          );
-
-        if (!saved) {
-          return [];
-        }
-
-        const parsed = JSON.parse(saved);
-
-        return Array.isArray(parsed)
-          ? parsed
-          : [];
-      } catch {
-        return [];
-      }
-    }
-  );
-
-  useEffect(() => {
-    const updateWishlist = () => {
-      try {
-        const saved =
-          localStorage.getItem(
-            "zayn-wishlist"
-          );
-
-        const parsed = saved
-          ? JSON.parse(saved)
-          : [];
-
-        setWishlist(
-          Array.isArray(parsed)
-            ? parsed
-            : []
-        );
-      } catch {
-        setWishlist([]);
-      }
-    };
-
-    window.addEventListener(
-      "wishlistUpdated",
-      updateWishlist
-    );
-
-    window.addEventListener(
-      "storage",
-      updateWishlist
-    );
-
-    return () => {
-      window.removeEventListener(
-        "wishlistUpdated",
-        updateWishlist
-      );
-
-      window.removeEventListener(
-        "storage",
-        updateWishlist
-      );
-    };
-  }, []);
-
-  const toggleWishlist = (
-    event: React.MouseEvent<HTMLButtonElement>,
-    productId: number
-  ) => {
-    event.preventDefault();
-    event.stopPropagation();
-
-    setWishlist((current) => {
-      const exists =
-        current.includes(productId);
-
-      const updated = exists
-        ? current.filter(
-            (id) => id !== productId
-          )
-        : [...current, productId];
-
-      localStorage.setItem(
-        "zayn-wishlist",
-        JSON.stringify(updated)
-      );
-
-      window.dispatchEvent(
-        new Event("wishlistUpdated")
-      );
-
-      return updated;
-    });
-  };
-
-  const filteredProducts = products
-    .filter((product) => {
-      const categoryMatch =
-        activeCategory === "ALL" ||
-        product.category ===
-          activeCategory;
-
-      const searchValue =
-        search.toLowerCase().trim();
-
-      const searchMatch =
-        product.name
-          .toLowerCase()
-          .includes(searchValue) ||
-        product.category
-          .toLowerCase()
-          .includes(searchValue);
-
-      return (
-        categoryMatch &&
-        searchMatch
-      );
-    })
-    .sort((a, b) => {
-      if (sort === "price-low") {
-        return a.price - b.price;
-      }
-
-      if (sort === "price-high") {
-        return b.price - a.price;
-      }
-
-      return a.id - b.id;
-    });
-
   return (
     <div className="products">
       <Container className="products-container">
@@ -288,31 +130,17 @@ export default function Products() {
         </Box>
 
         <Box className="products-categories">
-          {categories.map((category) => (
-            <button
-              type="button"
-              key={category}
-              className={
-                activeCategory ===
-                category
-                  ? "active"
-                  : ""
-              }
-              onClick={() =>
-                setActiveCategory(
-                  category
-                )
-              }
-            >
-              {category}
-            </button>
-          ))}
+          <button type="button">ALL</button>
+          <button type="button">NEW COLLECTION</button>
+          <button type="button">SUITS</button>
+          <button type="button">T-SHIRTS</button>
+          <button type="button">TROUSERS</button>
+          <button type="button">ACCESSORIES</button>
         </Box>
 
         <Box className="products-toolbar">
           <Box className="products-count">
-            {filteredProducts.length}{" "}
-            PRODUCTS
+            {products.length} PRODUCTS
           </Box>
 
           <Box className="products-tools">
@@ -320,147 +148,81 @@ export default function Products() {
               <input
                 type="text"
                 placeholder="Search products..."
-                value={search}
-                onChange={(event) =>
-                  setSearch(
-                    event.target.value
-                  )
-                }
+                readOnly
               />
 
-              <SearchIcon />
+              <span>⌕</span>
             </Box>
 
             <Box className="products-sort">
               <span>SORT BY:</span>
 
-              <select
-                value={sort}
-                onChange={(event) =>
-                  setSort(
-                    event.target.value
-                  )
-                }
-              >
-                <option value="newest">
-                  Newest
-                </option>
-
-                <option value="price-low">
-                  Price Low
-                </option>
-
-                <option value="price-high">
-                  Price High
-                </option>
+              <select defaultValue="newest">
+                <option value="newest">Newest</option>
+                <option value="price-low">Price Low</option>
+                <option value="price-high">Price High</option>
               </select>
             </Box>
           </Box>
         </Box>
 
         <Box className="products-grid">
-          {filteredProducts.map(
-            (product) => {
-              const liked =
-                wishlist.includes(
-                  product.id
-                );
+          {products.map((product) => (
+            <Box
+              className="products-card"
+              key={product.id}
+            >
+              <Box className="products-image">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                />
 
-              return (
-                <Box
-                  className="products-card"
-                  key={product.id}
-                  onClick={() =>
-                    history.push(
-                      `/products/${product.id}`
-                    )
-                  }
-                >
-                  <Box className="products-image">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                    />
-
-                    <Box className="products-label-badge">
-                      {product.label}
-                    </Box>
-
-                    <button
-                      type="button"
-                      className={`products-wishlist ${
-                        liked
-                          ? "liked"
-                          : ""
-                      }`}
-                      onClick={(event) =>
-                        toggleWishlist(
-                          event,
-                          product.id
-                        )
-                      }
-                      aria-label={
-                        liked
-                          ? "Remove from wishlist"
-                          : "Add to wishlist"
-                      }
-                    >
-                      {liked ? (
-                        <FavoriteIcon />
-                      ) : (
-                        <FavoriteBorderIcon />
-                      )}
-                    </button>
-                  </Box>
-
-                  <Box className="products-info">
-                    <Box className="products-category">
-                      {product.category}
-                    </Box>
-
-                    <Box className="products-name">
-                      {product.name}
-                    </Box>
-
-                    <Box className="products-rating">
-                      <Rating
-                        value={
-                          product.rating
-                        }
-                        precision={0.1}
-                        readOnly
-                      />
-
-                      <span>
-                        {product.rating}
-                      </span>
-                    </Box>
-
-                    <Box className="products-price">
-                      {product.oldPrice && (
-                        <span>
-                          $
-                          {
-                            product.oldPrice
-                          }
-                        </span>
-                      )}
-
-                      ${product.price}
-                    </Box>
-                  </Box>
+                <Box className="products-label-badge">
+                  {product.label}
                 </Box>
-              );
-            }
-          )}
-        </Box>
 
-        {filteredProducts.length ===
-          0 && (
-          <Box className="products-empty">
-            No products found.
-          </Box>
-        )}
+                <button
+                  type="button"
+                  className="products-wishlist"
+                  aria-label="Wishlist"
+                >
+                  ♡
+                </button>
+              </Box>
+
+              <Box className="products-info">
+                <Box className="products-category">
+                  {product.category}
+                </Box>
+
+                <Box className="products-name">
+                  {product.name}
+                </Box>
+
+                <Box className="products-rating">
+                  <Rating
+                    value={product.rating}
+                    precision={0.1}
+                    readOnly
+                  />
+
+                  <span>{product.rating}</span>
+                </Box>
+
+                <Box className="products-price">
+                  {product.oldPrice && (
+                    <span>
+                      ${product.oldPrice}
+                    </span>
+                  )}
+
+                  ${product.price}
+                </Box>
+              </Box>
+            </Box>
+          ))}
+        </Box>
       </Container>
     </div>
   );

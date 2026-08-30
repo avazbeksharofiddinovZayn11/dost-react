@@ -1,45 +1,7 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { Box, Stack } from "@mui/material";
-
-const heroImages = [
-  "/img/foto.jpeg",
-  "/img/foto1.jpeg",
-  "/img/foto2.jpeg",
-  "/img/foto3.jpeg",
-  "/img/foto4.jpeg",
-  "/img/foto44.jpeg",
-];
+import { Link } from "react-router-dom";
 
 export default function HomeNavbar() {
-  const [currentImage, setCurrentImage] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImage((prev) => {
-        let next;
-
-        do {
-          next = Math.floor(Math.random() * heroImages.length);
-        } while (next === prev);
-
-        return next;
-      });
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const previousImage = () => {
-    setCurrentImage(
-      (prev) => (prev - 1 + heroImages.length) % heroImages.length,
-    );
-  };
-
-  const nextImage = () => {
-    setCurrentImage((prev) => (prev + 1) % heroImages.length);
-  };
-
   return (
     <div className="home-hero">
       <Stack className="header-frame">
@@ -67,7 +29,10 @@ export default function HomeNavbar() {
             120+ MEN'S STYLES
           </Box>
 
-          <Link to="/products" className="signup-button">
+          <Link
+            to="/products"
+            className="signup-button"
+          >
             SHOP MEN'S COLLECTION
             <span>→</span>
           </Link>
@@ -77,7 +42,7 @@ export default function HomeNavbar() {
           <div
             className="logo-img"
             style={{
-              backgroundImage: `url(${heroImages[currentImage]})`,
+              backgroundImage: "url(/img/foto.jpeg)",
             }}
           />
         </Stack>
