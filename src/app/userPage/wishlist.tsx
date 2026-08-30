@@ -233,7 +233,7 @@ export default function WishlistPage() {
             {wishlistProducts.length === 1
               ? "product"
               : "products"}{" "}
-            saved.
+            likes
           </p>
         </Box>
 

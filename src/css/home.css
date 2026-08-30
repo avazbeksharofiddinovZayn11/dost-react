@@ -1,18 +1,18 @@
-.popular-dishes-frame {
+.featured-frame {
   width: 100%;
   padding: 80px 0;
   background: #f5f3ef;
 }
 
-.popular-section {
+.featured-section {
   width: 100%;
 }
 
-.popular-header {
+.featured-header {
   margin-bottom: 30px;
 }
 
-.category-label {
+.featured-label {
   margin-bottom: 10px;
   color: #8b6727;
   font-size: 18px;
@@ -20,7 +20,7 @@
   letter-spacing: 2.5px;
 }
 
-.category-title {
+.featured-title {
   color: #171717;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 42px;
@@ -29,14 +29,14 @@
   text-transform: uppercase;
 }
 
-.slider-wrapper {
+.featured-slider {
   position: relative;
   width: 100%;
   display: flex;
   align-items: center;
 }
 
-.cards-frame {
+.featured-cards {
   width: 100%;
   display: flex;
   gap: 25px;
@@ -45,17 +45,19 @@
   scrollbar-width: none;
 }
 
-.cards-frame::-webkit-scrollbar {
+.featured-cards::-webkit-scrollbar {
   display: none;
 }
 
-.clothing-card {
+.featured-card {
   min-width: calc((100% - 60px) / 4);
   flex-shrink: 0;
   cursor: pointer;
+  text-decoration: none;
+  color: inherit;
 }
 
-.clothing-image {
+.featured-image {
   position: relative;
   width: 100%;
   height: 440px;
@@ -63,7 +65,7 @@
   background: #d8d5cf;
 }
 
-.clothing-image::after {
+.featured-image::after {
   content: "";
   position: absolute;
   left: 0;
@@ -78,7 +80,7 @@
   pointer-events: none;
 }
 
-.clothing-image img {
+.featured-image img {
   width: 100%;
   height: 100%;
   display: block;
@@ -86,43 +88,43 @@
   transition: transform 0.6s ease;
 }
 
-.clothing-card:hover .clothing-image img {
+.featured-card:hover .featured-image img {
   transform: scale(1.04);
 }
 
-.clothing-info {
+.featured-info {
   padding: 16px 4px 0;
 }
 
-.clothing-category {
+.featured-category {
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 1.8px;
   color: #8b6727;
 }
 
-.clothing-name {
+.featured-name {
   margin-top: 6px;
   font-size: 15px;
   font-weight: 600;
   color: #202020;
 }
 
-.clothing-rating {
+.featured-rating {
   margin-top: 8px;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.clothing-rating .MuiRating-root {
+.featured-rating .MuiRating-root {
   color: #f8c264;
   font-size: 18px;
   display: flex;
   align-items: center;
 }
 
-.clothing-rating > span {
+.featured-rating > span {
   position: relative;
   top: 1px;
   font-size: 13px;
@@ -130,163 +132,158 @@
   color: #555;
 }
 
-.clothing-price {
+.featured-price {
   margin-top: 8px;
   font-size: 13px;
   font-weight: 700;
   color: #202020;
 }
 
-.slider-arrow {
+.featured-arrow {
   position: absolute;
   top: 50%;
   z-index: 5;
-  width: 42px;
-  height: 42px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(23, 23, 23, 0.25);
-  background: rgba(245, 243, 239, 0.95);
-  color: #171717;
+  border: none;
+  background: transparent;
+  color: #222;
   cursor: pointer;
   transform: translateY(-50%);
-  transition: 0.25s;
 }
 
-.slider-arrow:hover {
-  background: #171717;
-  color: #fff;
+.featured-arrow:hover {
+  border: none;
+  background: transparent;
+  color: #8b6727;
 }
 
-.slider-arrow svg {
-  width: 16px;
-  height: 16px;
+.featured-arrow svg {
+  width: 18px;
+  height: 18px;
 }
 
-.slider-arrow-left {
-  left: -21px;
+.featured-arrow-left {
+  left: -50px;
 }
 
-.slider-arrow-right {
-  right: -21px;
+.featured-arrow-right {
+  right: -50px;
 }
 
 @media (max-width: 1200px) {
-  .popular-dishes-frame {
+  .featured-frame {
     padding: 70px 0;
   }
 
-  .clothing-card {
+  .featured-card {
     min-width: calc((100% - 40px) / 3);
   }
 
-  .clothing-image {
+  .featured-image {
     height: 410px;
   }
 
-  .slider-arrow-left {
+  .featured-arrow-left {
     left: -15px;
   }
 
-  .slider-arrow-right {
+  .featured-arrow-right {
     right: -15px;
   }
 }
 
 @media (max-width: 900px) {
-  .category-title {
+  .featured-title {
     font-size: 36px;
   }
 
-  .clothing-card {
+  .featured-card {
     min-width: calc((100% - 20px) / 2);
   }
 
-  .clothing-image {
+  .featured-image {
     height: 390px;
   }
 
-  .slider-arrow {
-    width: 40px;
-    height: 40px;
+  .featured-arrow {
+    width: 30px;
+    height: 30px;
   }
 
-  .slider-arrow-left {
+  .featured-arrow-left {
     left: 8px;
   }
 
-  .slider-arrow-right {
+  .featured-arrow-right {
     right: 8px;
   }
 }
 
 @media (max-width: 600px) {
-  .popular-dishes-frame {
+  .featured-frame {
     padding: 55px 0;
   }
 
-  .popular-header {
+  .featured-header {
     margin-bottom: 22px;
   }
 
-  .category-label {
+  .featured-label {
     font-size: 18px;
     letter-spacing: 2px;
   }
 
-  .category-title {
+  .featured-title {
     font-size: 29px;
     letter-spacing: -1px;
   }
 
-  .clothing-card {
+  .featured-card {
     min-width: 82%;
   }
 
-  .clothing-image {
+  .featured-image {
     height: 430px;
   }
 
-  .slider-arrow {
-    width: 36px;
-    height: 36px;
+  .featured-arrow {
+    width: 28px;
+    height: 28px;
   }
 
-  .slider-arrow svg {
+  .featured-arrow svg {
     width: 14px;
     height: 14px;
   }
 
-  .slider-arrow-left {
+  .featured-arrow-left {
     left: 8px;
   }
 
-  .slider-arrow-right {
+  .featured-arrow-right {
     right: 8px;
   }
 }
 
 @media (max-width: 400px) {
-  .popular-dishes-frame {
+  .featured-frame {
     padding: 45px 0;
   }
 
-  .category-title {
+  .featured-title {
     font-size: 25px;
   }
 
-  .clothing-card {
+  .featured-card {
     min-width: 88%;
   }
 
-  .clothing-image {
+  .featured-image {
     height: 400px;
   }
-}
-
-.clothing-card {
-  text-decoration: none;
-  color: inherit;
 }

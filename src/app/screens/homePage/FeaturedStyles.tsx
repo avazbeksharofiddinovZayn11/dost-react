@@ -4,7 +4,7 @@ import Rating from "@mui/material/Rating";
 import StarIcon from "@mui/icons-material/Star";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const list = [
   {
@@ -65,7 +65,7 @@ const list = [
   },
 ];
 
-export default function PopularDishes() {
+export default function FeaturedStyles() {
   const sliderRef = useRef<HTMLDivElement>(null);
 
   const nextSlide = () => {
@@ -108,60 +108,65 @@ export default function PopularDishes() {
   }, []);
 
   return (
-    <div className="popular-dishes-frame">
+    <div className="featured-frame">
       <Container>
-        <Stack className="popular-section">
-          <Box className="popular-header">
+        <Stack className="featured-section">
+          <Box className="featured-header">
             <Box>
-              <Box className="category-label">
+              <Box className="featured-label">
                 ZAYN COLLECTION
               </Box>
 
-              <Box className="category-title">
+              <Box className="featured-title">
                 Featured Styles
               </Box>
             </Box>
           </Box>
 
-          <Box className="slider-wrapper">
+          <Box className="featured-slider">
             <button
-              className="slider-arrow slider-arrow-left"
+              className="featured-arrow featured-arrow-left"
               aria-label="Previous"
               onClick={previousSlide}
             >
               <ArrowBackIosNewIcon />
             </button>
 
-            <Box className="cards-frame" ref={sliderRef}>
+            <Box
+              className="featured-cards"
+              ref={sliderRef}
+            >
               {list.map((item) => (
                 <Link
                   to={`/products`}
-                  className="clothing-card"
+                  className="featured-card"
                   key={item.id}
                 >
-                  <Box className="clothing-image">
+                  <Box className="featured-image">
                     <img
                       src={item.imagePath}
                       alt={item.productName}
                     />
                   </Box>
 
-                  <Box className="clothing-info">
-                    <Box className="clothing-category">
+                  <Box className="featured-info">
+                    <Box className="featured-category">
                       {item.category}
                     </Box>
 
-                    <Box className="clothing-name">
+                    <Box className="featured-name">
                       {item.productName}
                     </Box>
 
-                    <Box className="clothing-rating">
+                    <Box className="featured-rating">
                       <Rating
                         value={item.rating}
                         precision={0.5}
                         readOnly
                         size="small"
-                        icon={<StarIcon fontSize="inherit" />}
+                        icon={
+                          <StarIcon fontSize="inherit" />
+                        }
                         emptyIcon={
                           <StarIcon fontSize="inherit" />
                         }
@@ -170,7 +175,7 @@ export default function PopularDishes() {
                       <span>{item.rating}</span>
                     </Box>
 
-                    <Box className="clothing-price">
+                    <Box className="featured-price">
                       ${item.price}
                     </Box>
                   </Box>
@@ -179,7 +184,7 @@ export default function PopularDishes() {
             </Box>
 
             <button
-              className="slider-arrow slider-arrow-right"
+              className="featured-arrow featured-arrow-right"
               aria-label="Next"
               onClick={nextSlide}
             >
