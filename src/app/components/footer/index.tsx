@@ -1,5 +1,5 @@
-import { NavLink } from "react-router-dom";
 import { Box, Container } from "@mui/material";
+import { Link } from "react-router-dom";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import MusicNoteIcon from "@mui/icons-material/MusicNote";
@@ -10,13 +10,13 @@ export default function Footer() {
       <Container className="footer-container">
         <Box className="footer-top">
           <Box className="footer-brand">
-            <NavLink to="/" className="footer-logo-link">
+            <Link to="/" className="footer-logo-link">
               <img
                 src="/icons/zayn-logo.png"
                 alt="ZAYN"
                 className="footer-logo"
               />
-            </NavLink>
+            </Link>
 
             <p className="footer-description">
               Discover your style.
@@ -28,56 +28,96 @@ export default function Footer() {
           <Box className="footer-links">
             <Box className="footer-column">
               <h4>SHOP</h4>
-              <NavLink to="/products">New Collection</NavLink>
-              <NavLink to="/products">Suits</NavLink>
-              <NavLink to="/products">T-Shirts</NavLink>
-              <NavLink to="/products">Trousers</NavLink>
-              <NavLink to="/products">Accessories</NavLink>
+
+              <Link to="/products">
+                New Collection
+              </Link>
+
+              <Link to="/products">
+                Suits
+              </Link>
+
+              <Link to="/products">
+                T-Shirts
+              </Link>
+
+              <Link to="/products">
+                Trousers
+              </Link>
+
+              <Link to="/products">
+                Accessories
+              </Link>
             </Box>
 
             <Box className="footer-column">
               <h4>HELP</h4>
-              <NavLink to="/help">Contact</NavLink>
-              <NavLink to="/help">FAQ</NavLink>
-              <NavLink to="/help">Shipping</NavLink>
-              <NavLink to="/help">Returns</NavLink>
+
+              <Link to="/help">
+                Contact
+              </Link>
+
+              <Link to="/help">
+                FAQ
+              </Link>
+
+              <Link to="/help">
+                Shipping
+              </Link>
+
+              <Link to="/help">
+                Returns
+              </Link>
             </Box>
 
             <Box className="footer-column">
               <h4>ACCOUNT</h4>
-              <NavLink to="/member-page">My Page</NavLink>
-              <NavLink to="/orders">Orders</NavLink>
-              <NavLink to="/products">Wishlist</NavLink>
+
+              <Link to="/member-page">
+                My Page
+              </Link>
+
+              <Link to="/orders">
+                Orders
+              </Link>
+
+              <Link to="/wishlist">
+                Wishlist
+              </Link>
+            </Box>
+
+            <Box className="footer-column">
+              <h4>STORE</h4>
+
+              <p className="footer-location">
+                ZAYN STORE
+              </p>
+
+              <p className="footer-location">
+                SEOUL, South Korea
+              </p>
+
+              <p className="footer-location">
+                Mon – Sat · 10:00 – 20:00
+              </p>
             </Box>
 
             <Box className="footer-column">
               <h4>FOLLOW US</h4>
 
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href="#" className="footer-social">
                 <InstagramIcon />
-                Instagram
+                <span>Instagram</span>
               </a>
 
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href="#" className="footer-social">
                 <FacebookIcon />
-                Facebook
+                <span>Facebook</span>
               </a>
 
-              <a
-                href="https://tiktok.com"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href="#" className="footer-social">
                 <MusicNoteIcon />
-                TikTok
+                <span>TikTok</span>
               </a>
             </Box>
           </Box>
@@ -87,8 +127,8 @@ export default function Footer() {
           <p>© 2026 ZAYN. All rights reserved.</p>
 
           <Box className="footer-policy">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
+            <Link to="/">Privacy Policy</Link>
+            <Link to="/">Terms of Service</Link>
           </Box>
         </Box>
       </Container>

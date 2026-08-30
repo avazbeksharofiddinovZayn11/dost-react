@@ -30,30 +30,29 @@ function App() {
     <>
       <OtherNavbar />
 
+      <Route path='/products'>
+        <ProductsPage />
+      </Route>
+
+      <Route path='/orders'>
+        <OrdersPage />
+      </Route>
+
+      <Route exact path='/member-page'>
+        <UserPage />
+      </Route>
+
+      <Route exact path='/wishlist'>
+        <WishlistPage />
+      </Route>
+
+      <Route path='/help'>
+        <HelpPage />
+      </Route>
       <Switch>
-        <Route exact path="/">
+        <Route exact path='/'>
           <HomeNavbar />
           <HomePage />
-        </Route>
-
-        <Route path="/products">
-          <ProductsPage />
-        </Route>
-
-        <Route path="/orders">
-          <OrdersPage />
-        </Route>
-
-        <Route exact path="/member-page">
-          <UserPage />
-        </Route>
-
-        <Route exact path="/wishlist">
-          <WishlistPage />
-        </Route>
-
-        <Route path="/help">
-          <HelpPage />
         </Route>
       </Switch>
 
@@ -63,4 +62,3 @@ function App() {
 }
 
 export default App;
-
