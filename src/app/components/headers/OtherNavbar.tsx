@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
-import { Button, Container, Stack } from "@mui/material";
+import { Container, Stack } from "@mui/material";
+import Basket from "./Basket";
 
 export default function OtherNavbar() {
   return (
     <header className="other-navbar">
       <Container className="other-navbar-container">
-        <Link to="/">
+        <Link to="/" className="other-navbar-logo-link">
           <img
             className="other-navbar-logo"
             src="/icons/zayn-logo.png"
@@ -48,30 +49,14 @@ export default function OtherNavbar() {
               MY PAGE
             </Link>
 
+            <Basket />
+
             <button
               type="button"
-              className="other-navbar-basket"
-              aria-label="Basket"
+              className="other-login"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              >
-                <path d="M6 8h12l1 13H5L6 8Z" />
-
-                <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-              </svg>
-
-              <span>0</span>
+              LOGIN
             </button>
-
-            <Button className="other-login">
-              Login
-            </Button>
           </Stack>
         </Stack>
       </Container>

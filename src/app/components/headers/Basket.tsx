@@ -1,17 +1,50 @@
-import React from "react";
-import { Box, Button, Stack } from "@mui/material";
-import IconButton from "@mui/material/IconButton";
-import Badge from "@mui/material/Badge";
-import Menu from "@mui/material/Menu";
-import CancelIcon from "@mui/icons-material/Cancel";
-import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import { useState } from "react";
+import {
+  Badge,
+  Box,
+  IconButton,
+  Menu,
+  Stack,
+} from "@mui/material";
+import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
+import CloseIcon from "@mui/icons-material/Close";
+
+const basketProducts = [
+  {
+    id: 1,
+    category: "JACKETS",
+    name: "Classic Jacket",
+    price: 120,
+    quantity: 1,
+    image: "/img/jacket.jpeg",
+  },
+  {
+    id: 2,
+    category: "JEANS",
+    name: "Modern Jeans",
+    price: 75,
+    quantity: 1,
+    image: "/img/jeans.jpeg",
+  },
+  {
+    id: 3,
+    category: "HOODIES",
+    name: "Street Essentials Hoodie",
+    price: 65,
+    quantity: 1,
+    image: "/img/hoodiee.jpeg",
+  },
+];
 
 export default function Basket() {
-  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const [anchorEl, setAnchorEl] =
+    useState<null | HTMLElement>(null);
 
   const open = Boolean(anchorEl);
 
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleOpen = (
+    event: React.MouseEvent<HTMLButtonElement>,
+  ) => {
     setAnchorEl(event.currentTarget);
   };
 
@@ -19,95 +52,170 @@ export default function Basket() {
     setAnchorEl(null);
   };
 
+  const subtotal = basketProducts.reduce(
+    (total, product) =>
+      total + product.price * product.quantity,
+    0,
+  );
+
+  const itemCount = basketProducts.reduce(
+    (total, product) =>
+      total + product.quantity,
+    0,
+  );
+
   return (
-    <Box className="hover-line">
+    <Box className="basket">
       <IconButton
-        aria-label="cart"
-        id="basic-button"
-        aria-controls={open ? "basic-menu" : undefined}
-        aria-haspopup="true"
-        aria-expanded={open ? "true" : undefined}
-        onClick={handleClick}
+        className="basket-trigger"
+        onClick={handleOpen}
+        aria-label="Shopping bag"
       >
-        <Badge badgeContent={3} color="secondary">
-          <img
-            src="/icons/shopping-cart.svg"
-            alt="Shopping cart"
-            width="20"
-            height="20"
-          />
+        <Badge
+          badgeContent={itemCount}
+          className="basket-badge"
+        >
+          <ShoppingBagOutlinedIcon />
         </Badge>
       </IconButton>
 
       <Menu
         anchorEl={anchorEl}
-        id="basic-menu"
         open={open}
         onClose={handleClose}
+        className="basket-menu"
         MenuListProps={{
-          "aria-labelledby": "basic-button",
-        }}
-        sx={{
-          "& .MuiPaper-root": {
-            overflow: "visible",
-            boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.15)",
-            borderRadius: "12px",
-            marginTop: "8px",
-          },
-        }}
-        transformOrigin={{
-          horizontal: "right",
-          vertical: "top",
+          disablePadding: true,
         }}
         anchorOrigin={{
-          horizontal: "right",
           vertical: "bottom",
+          horizontal: "right",
+        }}
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "right",
         }}
       >
-        <Stack className="basket-frame">
-          <Box className="all-check-box">
-            <span>Shopping Cart</span>
-          </Box>
-
-          <Box className="orders-main-wrapper">
-            <Box className="orders-wrapper">
-              <Box className="basket-info-box">
-                <button
-                  className="cancel-btn"
-                  onClick={handleClose}
-                  aria-label="Remove product"
-                >
-                  <CancelIcon />
-                </button>
-
- 
-
-                <Box className="basket-product-info">
-                  <span className="product-name">Classic Jacket</span>
-                  <p className="product-price">$10 × 1</p>
-                </Box>
-
-                <Box className="quantity-box">
-                  <button className="remove">−</button>
-                  <span>1</span>
-                  <button className="add">+</button>
-                </Box>
-              </Box>
+        <Box className="basket-panel">
+          <Box className="basket-header">
+            <Box>
+              <span>YOUR BAG</span>
+              <h2>SHOPPING BAG</h2>
             </Box>
-          </Box>
 
-          <Box className="basket-order">
-            <span className="price">Total: $10</span>
-
-            <Button
-              startIcon={<ShoppingCartIcon />}
-              variant="contained"
+            <button
+              type="button"
+              className="basket-close"
               onClick={handleClose}
             >
-              Order
-            </Button>
+              <CloseIcon />
+            </button>
           </Box>
-        </Stack>
+
+          <Box className="basket-line" />
+
+          <Box className="basket-products">
+            {basketProducts.map((product) => (
+              <Box
+                className="basket-product"
+                key={product.id}
+              >
+                <Box className="basket-product-image">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                  />
+                </Box>
+
+                <Box className="basket-product-info">
+                  <span className="basket-category">
+                    {product.category}
+                  </span>
+
+                  <h3>{product.name}</h3>
+
+                  <span className="basket-product-price">
+                    ${product.price}.00
+                  </span>
+                </Box>
+
+                <Box className="basket-product-actions">
+                  <Box className="basket-quantity">
+                    <button type="button">
+                      −
+                    </button>
+
+                    <span>{product.quantity}</span>
+
+                    <button type="button">
+                      +
+                    </button>
+                  </Box>
+
+                  <strong>
+                    $
+                    {product.price *
+                      product.quantity}
+                    .00
+                  </strong>
+                </Box>
+
+                <button
+                  type="button"
+                  className="basket-remove"
+                >
+                  <CloseIcon />
+                </button>
+              </Box>
+            ))}
+          </Box>
+
+          <Box className="basket-summary">
+            <Box className="basket-subtotal">
+              <Box>
+                <span>SUBTOTAL</span>
+
+                <p>
+                  Taxes and shipping calculated at
+                  checkout
+                </p>
+              </Box>
+
+              <strong>
+                ${subtotal}.00
+              </strong>
+            </Box>
+
+            <Stack
+              direction="row"
+              className="basket-buttons"
+            >
+              <button
+                type="button"
+                className="basket-view-button"
+              >
+                VIEW BAG
+              </button>
+
+              <button
+                type="button"
+                className="basket-checkout-button"
+              >
+                CHECKOUT
+                <span>→</span>
+              </button>
+            </Stack>
+          </Box>
+
+          <Box className="basket-shipping">
+            <ShoppingBagOutlinedIcon />
+
+            <span>
+              FREE SHIPPING ON ORDERS OVER{" "}
+              <strong>$200</strong>
+            </span>
+          </Box>
+        </Box>
       </Menu>
     </Box>
   );
