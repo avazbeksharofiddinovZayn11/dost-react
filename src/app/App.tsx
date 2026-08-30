@@ -12,6 +12,7 @@ import HelpPage from "./helpPage";
 import "../css/app.css";
 import "../css/navbar.css";
 import "../css/other.css";
+import "../css/help.css";
 import "../css/order.css";
 import "../css/footer.css";
 import "../css/home.css";

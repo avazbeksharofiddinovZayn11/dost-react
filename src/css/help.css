@@ -1,0 +1,265 @@
+.help-page {
+
+  width: 100%;
+
+  min-height: 700px;
+
+  display: flex;
+
+  background: #f5f3ef;
+
+}
+
+.help-page .help-container {
+
+  margin-top: 60px;
+
+  margin-bottom: 80px;
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+.help-page .help-header {
+
+  margin-bottom: 45px;
+
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+
+}
+
+.help-page .help-header span {
+
+  margin-bottom: 10px;
+
+  color: #8b6727;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+}
+
+.help-page .help-header h1 {
+
+  margin: 0;
+
+  color: #171717;
+
+  font-size: 38px;
+
+  font-weight: 700;
+
+  letter-spacing: -1px;
+
+}
+
+.help-page .help-header p {
+
+  margin: 12px 0 0;
+
+  color: #777;
+
+  font-size: 13px;
+
+}
+
+.help-page .faq-list {
+
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  border-top: 1px solid #d8d5cf;
+
+}
+
+.help-page .faq-item {
+
+  padding: 24px 5px;
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  border-bottom: 1px solid #d8d5cf;
+
+  cursor: pointer;
+
+}
+
+.help-page .faq-item div {
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+.help-page .faq-item strong {
+
+  margin-bottom: 7px;
+
+  color: #171717;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+}
+
+.help-page .faq-item p {
+
+  margin: 0;
+
+  color: #888;
+
+  font-size: 11px;
+
+  line-height: 18px;
+
+}
+
+.help-page .faq-item svg {
+
+  width: 18px;
+
+  height: 18px;
+
+  color: #8b6727;
+
+}
+
+.help-page .help-contact {
+
+  margin-top: 55px;
+
+  padding: 28px;
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 30px;
+
+  background: #343434;
+
+  box-sizing: border-box;
+
+}
+
+.help-page .help-contact-content {
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+.help-page .help-contact-content span {
+
+  margin-bottom: 7px;
+
+  color: #b89a61;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.8px;
+
+}
+
+.help-page .help-contact-content h2 {
+
+  margin: 0 0 7px;
+
+  color: #fff;
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+}
+
+.help-page .help-contact-content p {
+
+  margin: 0;
+
+  color: #aaa;
+
+  font-size: 11px;
+
+}
+
+.help-page .help-contact-button {
+
+  padding: 0 20px;
+
+  height: 44px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  border: 1px solid #555;
+
+  background: transparent;
+
+  color: #fff;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+}
+
+.help-page .help-contact-button svg {
+
+  width: 16px;
+
+  height: 16px;
+
+}
+
+.help-page .faq-item:hover strong {
+
+  color: #8b6727;
+
+}
+
+.help-page .help-contact-button:hover {
+
+  background: #fff;
+
+  color: #171717;
+
+}
