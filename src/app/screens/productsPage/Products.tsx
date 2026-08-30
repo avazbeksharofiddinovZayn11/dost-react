@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Box, Container, Rating } from "@mui/material";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import FavoriteIcon from "@mui/icons-material/Favorite";
 import SearchIcon from "@mui/icons-material/Search";
 import { useHistory } from "react-router-dom";
 
@@ -131,25 +132,135 @@ const categories = [
 export default function Products() {
   const history = useHistory();
 
-  const [activeCategory, setActiveCategory] = useState("ALL");
-  const [sort, setSort] = useState("newest");
-  const [search, setSearch] = useState("");
+  const [activeCategory, setActiveCategory] =
+    useState("ALL");
+
+  const [sort, setSort] =
+    useState("newest");
+
+  const [search, setSearch] =
+    useState("");
+
+  const [wishlist, setWishlist] = useState<number[]>(
+    () => {
+      try {
+        const saved =
+          localStorage.getItem(
+            "zayn-wishlist"
+          );
+
+        if (!saved) {
+          return [];
+        }
+
+        const parsed = JSON.parse(saved);
+
+        return Array.isArray(parsed)
+          ? parsed
+          : [];
+      } catch {
+        return [];
+      }
+    }
+  );
+
+  useEffect(() => {
+    const updateWishlist = () => {
+      try {
+        const saved =
+          localStorage.getItem(
+            "zayn-wishlist"
+          );
+
+        const parsed = saved
+          ? JSON.parse(saved)
+          : [];
+
+        setWishlist(
+          Array.isArray(parsed)
+            ? parsed
+            : []
+        );
+      } catch {
+        setWishlist([]);
+      }
+    };
+
+    window.addEventListener(
+      "wishlistUpdated",
+      updateWishlist
+    );
+
+    window.addEventListener(
+      "storage",
+      updateWishlist
+    );
+
+    return () => {
+      window.removeEventListener(
+        "wishlistUpdated",
+        updateWishlist
+      );
+
+      window.removeEventListener(
+        "storage",
+        updateWishlist
+      );
+    };
+  }, []);
+
+  const toggleWishlist = (
+    event: React.MouseEvent<HTMLButtonElement>,
+    productId: number
+  ) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    setWishlist((current) => {
+      const exists =
+        current.includes(productId);
+
+      const updated = exists
+        ? current.filter(
+            (id) => id !== productId
+          )
+        : [...current, productId];
+
+      localStorage.setItem(
+        "zayn-wishlist",
+        JSON.stringify(updated)
+      );
+
+      window.dispatchEvent(
+        new Event("wishlistUpdated")
+      );
+
+      return updated;
+    });
+  };
 
   const filteredProducts = products
     .filter((product) => {
       const categoryMatch =
         activeCategory === "ALL" ||
-        product.category === activeCategory;
+        product.category ===
+          activeCategory;
+
+      const searchValue =
+        search.toLowerCase().trim();
 
       const searchMatch =
         product.name
           .toLowerCase()
-          .includes(search.toLowerCase()) ||
+          .includes(searchValue) ||
         product.category
           .toLowerCase()
-          .includes(search.toLowerCase());
+          .includes(searchValue);
 
-      return categoryMatch && searchMatch;
+      return (
+        categoryMatch &&
+        searchMatch
+      );
     })
     .sort((a, b) => {
       if (sort === "price-low") {
@@ -179,11 +290,19 @@ export default function Products() {
         <Box className="products-categories">
           {categories.map((category) => (
             <button
+              type="button"
               key={category}
               className={
-                activeCategory === category ? "active" : ""
+                activeCategory ===
+                category
+                  ? "active"
+                  : ""
               }
-              onClick={() => setActiveCategory(category)}
+              onClick={() =>
+                setActiveCategory(
+                  category
+                )
+              }
             >
               {category}
             </button>
@@ -192,7 +311,8 @@ export default function Products() {
 
         <Box className="products-toolbar">
           <Box className="products-count">
-            {filteredProducts.length} PRODUCTS
+            {filteredProducts.length}{" "}
+            PRODUCTS
           </Box>
 
           <Box className="products-tools">
@@ -202,7 +322,9 @@ export default function Products() {
                 placeholder="Search products..."
                 value={search}
                 onChange={(event) =>
-                  setSearch(event.target.value)
+                  setSearch(
+                    event.target.value
+                  )
                 }
               />
 
@@ -215,78 +337,126 @@ export default function Products() {
               <select
                 value={sort}
                 onChange={(event) =>
-                  setSort(event.target.value)
+                  setSort(
+                    event.target.value
+                  )
                 }
               >
-                <option value="newest">Newest</option>
-                <option value="price-low">Price Low</option>
-                <option value="price-high">Price High</option>
+                <option value="newest">
+                  Newest
+                </option>
+
+                <option value="price-low">
+                  Price Low
+                </option>
+
+                <option value="price-high">
+                  Price High
+                </option>
               </select>
             </Box>
           </Box>
         </Box>
 
         <Box className="products-grid">
-          {filteredProducts.map((product) => (
-            <Box
-              className="products-card"
-              key={product.id}
-              onClick={() =>
-                history.push(`/products/${product.id}`)
-              }
-            >
-              <Box className="products-image">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                />
+          {filteredProducts.map(
+            (product) => {
+              const liked =
+                wishlist.includes(
+                  product.id
+                );
 
-                <Box className="products-label-badge">
-                  {product.label}
-                </Box>
-
-                <button
-                  className="products-wishlist"
-                  onClick={(event) =>
-                    event.stopPropagation()
+              return (
+                <Box
+                  className="products-card"
+                  key={product.id}
+                  onClick={() =>
+                    history.push(
+                      `/products/${product.id}`
+                    )
                   }
                 >
-                  <FavoriteBorderIcon />
-                </button>
-              </Box>
+                  <Box className="products-image">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                    />
 
-              <Box className="products-info">
-                <Box className="products-category">
-                  {product.category}
+                    <Box className="products-label-badge">
+                      {product.label}
+                    </Box>
+
+                    <button
+                      type="button"
+                      className={`products-wishlist ${
+                        liked
+                          ? "liked"
+                          : ""
+                      }`}
+                      onClick={(event) =>
+                        toggleWishlist(
+                          event,
+                          product.id
+                        )
+                      }
+                      aria-label={
+                        liked
+                          ? "Remove from wishlist"
+                          : "Add to wishlist"
+                      }
+                    >
+                      {liked ? (
+                        <FavoriteIcon />
+                      ) : (
+                        <FavoriteBorderIcon />
+                      )}
+                    </button>
+                  </Box>
+
+                  <Box className="products-info">
+                    <Box className="products-category">
+                      {product.category}
+                    </Box>
+
+                    <Box className="products-name">
+                      {product.name}
+                    </Box>
+
+                    <Box className="products-rating">
+                      <Rating
+                        value={
+                          product.rating
+                        }
+                        precision={0.1}
+                        readOnly
+                      />
+
+                      <span>
+                        {product.rating}
+                      </span>
+                    </Box>
+
+                    <Box className="products-price">
+                      {product.oldPrice && (
+                        <span>
+                          $
+                          {
+                            product.oldPrice
+                          }
+                        </span>
+                      )}
+
+                      ${product.price}
+                    </Box>
+                  </Box>
                 </Box>
-
-                <Box className="products-name">
-                  {product.name}
-                </Box>
-
-                <Box className="products-rating">
-                  <Rating
-                    value={product.rating}
-                    precision={0.1}
-                    readOnly
-                  />
-
-                  <span>{product.rating}</span>
-                </Box>
-
-                <Box className="products-price">
-                  {product.oldPrice && (
-                    <span>${product.oldPrice}</span>
-                  )}
-
-                  ${product.price}
-                </Box>
-              </Box>
-            </Box>
-          ))}
+              );
+            }
+          )}
         </Box>
 
-        {filteredProducts.length === 0 && (
+        {filteredProducts.length ===
+          0 && (
           <Box className="products-empty">
             No products found.
           </Box>
