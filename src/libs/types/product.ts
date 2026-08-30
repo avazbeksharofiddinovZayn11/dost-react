@@ -2,6 +2,7 @@ import { ProductCollection, ProductSize, ProductStatus } from "../enums/product.
 
 
 export interface Product {
+  productRating: number;
   _id: string; 
   productStatus: ProductStatus;
   productCollection: ProductCollection;
@@ -11,7 +12,7 @@ export interface Product {
   productSize: ProductSize;
   productVolemu: number;
   productDesc?: string;
-  ProductImages: string[];
+  productImages: string[];
   productViews: number;
   createdAt: Date;
   updatedAt: Date;

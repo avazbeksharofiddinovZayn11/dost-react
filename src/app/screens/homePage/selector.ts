@@ -13,7 +13,7 @@ export const retrieveshopByCategory = createSelector(
   (HomePage) => HomePage.shopByCategory
 );
 
-export const retrievenewDishes = createSelector(
+export const retrievesetCollection = createSelector(
   selectHomePage,
   (HomePage) => HomePage.setCollection
 );

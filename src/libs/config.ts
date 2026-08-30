@@ -1,7 +1,11 @@
-export const AUTH_TIMER = 24;
-export const MORGAN_FORMAT = `:method :url :response-time ms [:status] /n`
+import { error } from "console";
 
-import mongoose from "mongoose";
-export const shapeIntoMongooseObjectId = (target: any) => {
-  return typeof target === "string" ? new mongoose.Types.ObjectId(target) : target;
+export const serverApi = `${process.env.REACT_APP_API_URL}`;
+
+export const Message = {
+  error1: "Something  went wrong!",
+  error2: "Please login first!",
+  error3: "Please fulfill all inputs!",
+  error4: "Message is empty!",
+  error5: "Only images with jpeg, jpg, png format allowed " 
 }
