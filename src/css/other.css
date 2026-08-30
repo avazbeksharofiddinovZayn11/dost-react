@@ -8,8 +8,8 @@
 .other-navbar-container {
   max-width: 1320px;
   height: 100%;
-  margin: 0 auto;
-  padding: 0 20px;
+  margin: auto;
+  padding: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,12 +24,19 @@
 }
 
 .other-navbar-menu {
+  flex: 1;
   align-items: center;
-  gap: 38px;
-  margin-left: auto;
+  justify-content: space-between;
+  margin-left: 180px;
 }
 
-.other-navbar-menu a {
+.other-navbar-links {
+  align-items: center;
+  gap: 38px;
+  margin-left: 80px;
+}
+
+.other-navbar-links a {
   position: relative;
   color: #202020;
   text-decoration: none;
@@ -39,7 +46,7 @@
   white-space: nowrap;
 }
 
-.other-navbar-menu a::after {
+.other-navbar-links a::after {
   content: "";
   position: absolute;
   left: 0;
@@ -52,7 +59,7 @@
   transition: transform 0.25s ease;
 }
 
-.other-navbar-menu a:hover::after {
+.other-navbar-links a:hover::after {
   transform: scaleX(1);
 }
 
@@ -89,7 +96,7 @@
   transform: scaleX(1);
 }
 
-.other-navbar-icon,
+.other-search,
 .other-navbar-basket {
   position: relative;
   width: 30px;
@@ -104,7 +111,7 @@
   cursor: pointer;
 }
 
-.other-navbar-icon:hover,
+.other-search:hover,
 .other-navbar-basket:hover {
   color: #8b6727;
 }
@@ -150,7 +157,12 @@
   }
 
   .other-navbar-menu {
+    margin-left: 50px;
+  }
+
+  .other-navbar-links {
     gap: 25px;
+    margin-left: 30px;
   }
 
   .other-navbar-actions {
@@ -164,8 +176,9 @@
     width: 110px;
   }
 
-  .other-navbar-menu {
+  .other-navbar-links {
     gap: 18px;
+    margin-left: 15px;
   }
 
   .other-navbar-actions {
@@ -173,7 +186,7 @@
     margin-left: 20px;
   }
 
-  .other-navbar-menu a,
+  .other-navbar-links a,
   .other-navbar-actions a {
     font-size: 9px;
   }
@@ -182,9 +195,5 @@
 @media (max-width: 650px) {
   .other-navbar-menu {
     display: none;
-  }
-
-  .other-navbar-actions {
-    margin-left: auto;
   }
 }

@@ -82,24 +82,6 @@ export default function HomeNavbar() {
           />
         </Stack>
       </Stack>
-
-      <Box className="hero-bottom">
-        <Box className="hero-arrows">
-          <button
-            aria-label="Previous"
-            onClick={previousImage}
-          >
-            ←
-          </button>
-
-          <button
-            aria-label="Next"
-            onClick={nextImage}
-          >
-            →
-          </button>
-        </Box>
-      </Box>
     </div>
   );
 }

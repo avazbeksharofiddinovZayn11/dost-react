@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Box, Container, Rating } from "@mui/material";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import SearchIcon from "@mui/icons-material/Search";
 import { useHistory } from "react-router-dom";
 
 const products = [
@@ -129,17 +130,36 @@ const categories = [
 
 export default function Products() {
   const history = useHistory();
+
   const [activeCategory, setActiveCategory] = useState("ALL");
   const [sort, setSort] = useState("newest");
+  const [search, setSearch] = useState("");
 
   const filteredProducts = products
     .filter((product) => {
-      if (activeCategory === "ALL") return true;
-      return product.category === activeCategory;
+      const categoryMatch =
+        activeCategory === "ALL" ||
+        product.category === activeCategory;
+
+      const searchMatch =
+        product.name
+          .toLowerCase()
+          .includes(search.toLowerCase()) ||
+        product.category
+          .toLowerCase()
+          .includes(search.toLowerCase());
+
+      return categoryMatch && searchMatch;
     })
     .sort((a, b) => {
-      if (sort === "price-low") return a.price - b.price;
-      if (sort === "price-high") return b.price - a.price;
+      if (sort === "price-low") {
+        return a.price - b.price;
+      }
+
+      if (sort === "price-high") {
+        return b.price - a.price;
+      }
+
       return a.id - b.id;
     });
 
@@ -147,8 +167,9 @@ export default function Products() {
     <div className="products">
       <Container className="products-container">
         <Box className="products-header">
-          <Box className="products-label">ZAYN COLLECTION</Box>
-
+          <Box className="products-label">
+            ZAYN COLLECTION
+          </Box>
 
           <Box className="products-subtitle">
             Discover your everyday style
@@ -159,7 +180,9 @@ export default function Products() {
           {categories.map((category) => (
             <button
               key={category}
-              className={activeCategory === category ? "active" : ""}
+              className={
+                activeCategory === category ? "active" : ""
+              }
               onClick={() => setActiveCategory(category)}
             >
               {category}
@@ -172,17 +195,34 @@ export default function Products() {
             {filteredProducts.length} PRODUCTS
           </Box>
 
-          <Box className="products-sort">
-            <span>SORT BY:</span>
+          <Box className="products-tools">
+            <Box className="products-search">
+              <input
+                type="text"
+                placeholder="Search products..."
+                value={search}
+                onChange={(event) =>
+                  setSearch(event.target.value)
+                }
+              />
 
-            <select
-              value={sort}
-              onChange={(event) => setSort(event.target.value)}
-            >
-              <option value="newest">Newest</option>
-              <option value="price-low">Price Low</option>
-              <option value="price-high">Price High</option>
-            </select>
+              <SearchIcon />
+            </Box>
+
+            <Box className="products-sort">
+              <span>SORT BY:</span>
+
+              <select
+                value={sort}
+                onChange={(event) =>
+                  setSort(event.target.value)
+                }
+              >
+                <option value="newest">Newest</option>
+                <option value="price-low">Price Low</option>
+                <option value="price-high">Price High</option>
+              </select>
+            </Box>
           </Box>
         </Box>
 
@@ -191,10 +231,15 @@ export default function Products() {
             <Box
               className="products-card"
               key={product.id}
-              onClick={() => history.push(`/products/${product.id}`)}
+              onClick={() =>
+                history.push(`/products/${product.id}`)
+              }
             >
               <Box className="products-image">
-                <img src={product.image} alt={product.name} />
+                <img
+                  src={product.image}
+                  alt={product.name}
+                />
 
                 <Box className="products-label-badge">
                   {product.label}
@@ -202,7 +247,9 @@ export default function Products() {
 
                 <button
                   className="products-wishlist"
-                  onClick={(event) => event.stopPropagation()}
+                  onClick={(event) =>
+                    event.stopPropagation()
+                  }
                 >
                   <FavoriteBorderIcon />
                 </button>
@@ -223,6 +270,7 @@ export default function Products() {
                     precision={0.1}
                     readOnly
                   />
+
                   <span>{product.rating}</span>
                 </Box>
 
@@ -230,6 +278,7 @@ export default function Products() {
                   {product.oldPrice && (
                     <span>${product.oldPrice}</span>
                   )}
+
                   ${product.price}
                 </Box>
               </Box>
