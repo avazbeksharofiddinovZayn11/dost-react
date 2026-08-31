@@ -18,6 +18,7 @@ import {
 
 import { Product } from "../../../libs/types/product";
 import ProductService from "../../services/ProductService";
+import { ProductCollection } from "../../../libs/enums/product.enum";
 
 const actionDispatch = (dispatch: Dispatch) => ({
   setfeaturedStyles: (data: Product[]) =>
@@ -51,7 +52,6 @@ export default function HomePage() {
         order: "productViews",
       })
       .then((data) => {
-        console.log("FEATURED STYLES:", data);
         setfeaturedStyles(data);
       })
       .catch((err) => {
@@ -65,7 +65,6 @@ export default function HomePage() {
         order: "createdAt",
       })
       .then((data) => {
-        console.log("SHOP BY CATEGORY:", data);
         setshopByCategory(data);
       })
       .catch((err) => {
@@ -77,6 +76,7 @@ export default function HomePage() {
         page: 1,
         limit: 4,
         order: "productViews",
+        productCollection: ProductCollection.SET,
       })
       .then((data) => {
         console.log("SET COLLECTION:", data);
@@ -93,7 +93,6 @@ export default function HomePage() {
         order: "createdAt",
       })
       .then((data) => {
-        console.log("SALE PRODUCT:", data);
         setsaleProduct(data);
       })
       .catch((err) => {

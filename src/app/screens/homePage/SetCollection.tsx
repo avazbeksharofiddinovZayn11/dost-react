@@ -1,90 +1,82 @@
 import { Box, Container, Stack } from "@mui/material";
-import { NavLink, Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { createSelector } from "reselect";
+import { Link } from "react-router-dom";
 
-const sets = [
-  {
-    id: 13,
-    title: "CASUAL SET",
-    subtitle: "Relaxed everyday look",
-    image: "/img/set1.jpeg",
-  },
-  {
-    id: 14,
-    title: "SMART SET",
-    subtitle: "Clean and confident style",
-    image: "/img/set2.jpeg",
-  },
-  {
-    id: 15,
-    title: "STREET SET",
-    subtitle: "Modern streetwear",
-    image: "/img/set3.jpeg",
-  },
-  {
-    id: 16,
-    title: "SWEATPANTS SET",
-    subtitle: "Comfortable everyday streetwear",
-    image: "/img/set11.jpeg",
-  },
-];
+import { retrievesetCollection } from "./selector";
+import { Product } from "../../../libs/types/product";
+import { serverApi } from "../../../libs/config";
+
+const setCollectionRetriever = createSelector(
+  retrievesetCollection,
+  (setCollection) => ({
+    setCollection,
+  })
+);
 
 export default function SetCollection() {
+  const { setCollection } = useSelector(
+    setCollectionRetriever
+  );
+
   return (
     <section className="set-collection">
       <Container>
-        <Stack className="set-header">
-          <Box>
-            <Box className="set-label">
-              ZAYN COLLECTION
-            </Box>
+        <Stack className="set-collection-main">
+          <Box className="set-collection-header">
+            <Box>
+              <Box className="set-collection-label">
+                ZAYN COLLECTION
+              </Box>
 
-            <Box className="set-title">
-              SET COLLECTION
+              <Box className="set-collection-title">
+                SET COLLECTION
+              </Box>
             </Box>
           </Box>
-        </Stack>
 
-        <Box className="set-grid">
-          {sets.map((set) => (
-            <Link
-              key={set.id}
-              to={`/products`}
-              className="set-card"
-            >
-              <Box
-                className="set-image"
-                sx={{
-                  backgroundImage: `url(${set.image})`,
-                }}
-              />
+          <Box className="set-collection-grid">
+            {setCollection.length !== 0 ? (
+              setCollection.map((product: Product) => {
+                const imagePath =
+                  product.productImages &&
+                  product.productImages.length > 0
+                    ? `${serverApi}/${product.productImages[0]}`
+                    : "";
 
-              <Box className="set-overlay">
-                <Box className="set-name">
-                  {set.title}
-                </Box>
+                return (
+                  <Link
+                    to="/products"
+                    className="set-collection-card"
+                    key={product._id}
+                  >
+                    <Box className="set-collection-image">
+                      <img
+                        src={imagePath}
+                        alt={product.productName}
+                      />
+                    </Box>
 
-                <Box className="set-subtitle">
-                  {set.subtitle}
-                </Box>
+                    <Box className="set-collection-overlay">
+                      <Box className="set-collection-name">
+                        {product.productName}
+                      </Box>
 
-                <Box className="set-shop">
-                  SHOP SET
-                  <span>→</span>
-                </Box>
+                      <Box className="set-collection-link">
+                        SHOP NOW
+                        <span>→</span>
+                      </Box>
+                    </Box>
+                  </Link>
+                );
+              })
+            ) : (
+              <Box className="no-data">
+                Set collection is not available!
               </Box>
-            </Link>
-          ))}
-        </Box>
-
-        <Box className="set-view-all-wrapper">
-          <NavLink
-            to="/products?category=sets"
-            className="set-view-all"
-          >
-            VIEW ALL
-            <span>→</span>
-          </NavLink>
-        </Box>
+            )}
+          </Box>
+        </Stack>
       </Container>
     </section>
   );

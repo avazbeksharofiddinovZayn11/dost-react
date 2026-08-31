@@ -45,4 +45,5 @@ export enum ProductCollection {
   HOODIE = "HOODIE",
   SHOES = "SHOES",
   ACCESSORIES = "ACCESSORIES",
+  SET = "SET",
 }
