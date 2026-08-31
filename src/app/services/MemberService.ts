@@ -12,9 +12,12 @@ class MemberService {
   public async signup(input: MemberInput): Promise<Member> {
     try {
       const url = this.path + "/member/signup";
-      const result = await axios.post(url, input);
 
-      return result.data;
+      const result = await axios.post(url, input, {
+        withCredentials: true,
+      });
+
+      return result.data.member;
     } catch (err) {
       console.log("Error, signup", err);
       throw err;
@@ -24,9 +27,12 @@ class MemberService {
   public async login(input: LoginInput): Promise<Member> {
     try {
       const url = this.path + "/member/login";
-      const result = await axios.post(url, input);
 
-      return result.data;
+      const result = await axios.post(url, input, {
+        withCredentials: true,
+      });
+
+      return result.data.member;
     } catch (err) {
       console.log("Error, login", err);
       throw err;
@@ -36,12 +42,16 @@ class MemberService {
   public async logout(): Promise<void> {
     try {
       const url = this.path + "/member/logout";
-      const result = await axios.post(url, {}, { withCredentials: true });
-      console.log("logout", result);
 
+      await axios.post(
+        url,
+        {},
+        {
+          withCredentials: true,
+        },
+      );
 
       localStorage.removeItem("memberData");
-
     } catch (err) {
       console.log("Error, logout", err);
       throw err;

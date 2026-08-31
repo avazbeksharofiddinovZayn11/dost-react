@@ -1,22 +1,30 @@
 import React, { ReactNode, useState } from "react";
-import Cookies from "universal-cookie";
-import { Member } from "../../lib/types/member";
+import { Member } from "../../libs/types/member";
 import { GlobalContext } from "../hooks/useGlobals";
 
 const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const cookies = new Cookies();
-  if (!cookies.get("accessToken")) localStorage.removeItem("memberData");
+  const [authMember, setAuthMemberState] = useState<Member | null>(() => {
+    const memberData = localStorage.getItem("memberData");
 
-  const [authMember, setAuthMember] = useState<Member | null>(
-    localStorage.getItem("memberData")
-      ? JSON.parse(localStorage.getItem("memberData") as string)
-      : null
-  );
+    return memberData ? JSON.parse(memberData) : null;
+  });
 
-  console.log("=== verify ===");
+  const setAuthMember = (member: Member | null) => {
+    setAuthMemberState(member);
 
+    if (member) {
+      localStorage.setItem("memberData", JSON.stringify(member));
+    } else {
+      localStorage.removeItem("memberData");
+    }
+  };
   return (
-    <GlobalContext.Provider value={{ authMember, setAuthMember }}>
+    <GlobalContext.Provider
+      value={{
+        authMember,
+        setAuthMember,
+      }}
+    >
       {children}
     </GlobalContext.Provider>
   );
