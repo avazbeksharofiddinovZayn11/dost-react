@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React from "react";
 import {
   Badge,
   Box,
@@ -8,41 +8,36 @@ import {
 } from "@mui/material";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import CloseIcon from "@mui/icons-material/Close";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import { useHistory } from "react-router-dom";
+import { CartItem } from "../../../libs/types/search";
+import { serverApi } from "../../../libs/config";
 
-const basketProducts = [
-  {
-    id: 1,
-    category: "JACKETS",
-    name: "Classic Jacket",
-    price: 120,
-    quantity: 1,
-    image: "/img/jacket.jpeg",
-  },
-  {
-    id: 2,
-    category: "JEANS",
-    name: "Modern Jeans",
-    price: 75,
-    quantity: 1,
-    image: "/img/jeans.jpeg",
-  },
-  {
-    id: 3,
-    category: "HOODIES",
-    name: "Street Essentials Hoodie",
-    price: 65,
-    quantity: 1,
-    image: "/img/hoodiee.jpeg",
-  },
-];
+interface BasketProps {
+  cartItems: CartItem[];
+  onAdd: (item: CartItem) => void;
+  onRemove: (item: CartItem) => void;
+  onDelete: (item: CartItem) => void;
+  onDeleteAll: () => void;
+}
 
-export default function Basket() {
+export default function Basket(props: BasketProps) {
+  const {
+    cartItems,
+    onAdd,
+    onRemove,
+    onDelete,
+    onDeleteAll,
+  } = props;
+
+  const history = useHistory();
+
   const [anchorEl, setAnchorEl] =
-    useState<null | HTMLElement>(null);
+    React.useState<null | HTMLElement>(null);
 
   const open = Boolean(anchorEl);
 
-  const handleOpen = (
+  const handleClick = (
     event: React.MouseEvent<HTMLButtonElement>,
   ) => {
     setAnchorEl(event.currentTarget);
@@ -52,15 +47,24 @@ export default function Basket() {
     setAnchorEl(null);
   };
 
-  const subtotal = basketProducts.reduce(
-    (total, product) =>
-      total + product.price * product.quantity,
+  const handleCheckout = () => {
+    handleClose();
+    history.push("/orders");
+  };
+
+  const subtotal = cartItems.reduce(
+    (total: number, item: CartItem) =>
+      total + item.price * item.quantity,
     0,
   );
 
-  const itemCount = basketProducts.reduce(
-    (total, product) =>
-      total + product.quantity,
+  const shipping = subtotal < 100 ? 5 : 0;
+
+  const total = subtotal + shipping;
+
+  const itemCount = cartItems.reduce(
+    (total: number, item: CartItem) =>
+      total + item.quantity,
     0,
   );
 
@@ -68,7 +72,7 @@ export default function Basket() {
     <Box className="basket">
       <IconButton
         className="basket-trigger"
-        onClick={handleOpen}
+        onClick={handleClick}
         aria-label="Shopping bag"
       >
         <Badge
@@ -114,107 +118,162 @@ export default function Basket() {
 
           <Box className="basket-line" />
 
-          <Box className="basket-products">
-            {basketProducts.map((product) => (
-              <Box
-                className="basket-product"
-                key={product.id}
-              >
-                <Box className="basket-product-image">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                  />
-                </Box>
+          {cartItems.length === 0 ? (
+            <Box className="basket-empty">
+              YOUR BAG IS EMPTY
+            </Box>
+          ) : (
+            <>
+              <Box className="basket-products">
+                {cartItems.map((item: CartItem) => {
+                  const imagePath =
+                    `${serverApi}/${item.image}`;
 
-                <Box className="basket-product-info">
-                  <span className="basket-category">
-                    {product.category}
-                  </span>
+                  return (
+                    <Box
+                      className="basket-product"
+                      key={item.productId}
+                    >
+                      <Box className="basket-product-image">
+                        <img
+                          src={imagePath}
+                          alt={item.name}
+                        />
+                      </Box>
 
-                  <h3>{product.name}</h3>
+                      <Box className="basket-product-info">
+                        <span className="basket-category">
+                          {item.category}
+                        </span>
 
-                  <span className="basket-product-price">
-                    ${product.price}.00
-                  </span>
-                </Box>
+                        <h3>{item.name}</h3>
 
-                <Box className="basket-product-actions">
-                  <Box className="basket-quantity">
-                    <button type="button">
-                      −
-                    </button>
+                        <span className="basket-product-price">
+                          ${item.price}.00
+                        </span>
+                      </Box>
 
-                    <span>{product.quantity}</span>
+                      <Box className="basket-product-actions">
+                        <Box className="basket-quantity">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onRemove(item)
+                            }
+                          >
+                            −
+                          </button>
 
-                    <button type="button">
-                      +
-                    </button>
+                          <span>
+                            {item.quantity}
+                          </span>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onAdd(item)
+                            }
+                          >
+                            +
+                          </button>
+                        </Box>
+
+                        <strong>
+                          $
+                          {item.price *
+                            item.quantity}
+                          .00
+                        </strong>
+                      </Box>
+
+                      <button
+                        type="button"
+                        className="basket-remove"
+                        onClick={() =>
+                          onDelete(item)
+                        }
+                        aria-label="Remove product"
+                      >
+                        <DeleteOutlineIcon />
+                      </button>
+                    </Box>
+                  );
+                })}
+              </Box>
+
+              <Box className="basket-summary">
+                <Box className="basket-subtotal">
+                  <Box>
+                    <span>SUBTOTAL</span>
+
+                    <p>
+                      Taxes and shipping calculated
+                      at checkout
+                    </p>
                   </Box>
 
                   <strong>
-                    $
-                    {product.price *
-                      product.quantity}
-                    .00
+                    ${subtotal}.00
                   </strong>
                 </Box>
 
+                <Box className="basket-total">
+                  <span>DELIVERY</span>
+
+                  <strong>
+                    ${shipping}.00
+                  </strong>
+                </Box>
+
+                <Box className="basket-total">
+                  <span>TOTAL</span>
+
+                  <strong>
+                    ${total}.00
+                  </strong>
+                </Box>
+
+                <Stack
+                  direction="row"
+                  className="basket-buttons"
+                >
+                  <button
+                    type="button"
+                    className="basket-view-button"
+                    onClick={handleClose}
+                  >
+                    VIEW BAG
+                  </button>
+
+                  <button
+                    type="button"
+                    className="basket-checkout-button"
+                    onClick={handleCheckout}
+                  >
+                    CHECKOUT
+                    <span>→</span>
+                  </button>
+                </Stack>
+
                 <button
                   type="button"
-                  className="basket-remove"
+                  className="basket-delete-all"
+                  onClick={onDeleteAll}
                 >
-                  <CloseIcon />
+                  CLEAR BAG
                 </button>
               </Box>
-            ))}
-          </Box>
 
-          <Box className="basket-summary">
-            <Box className="basket-subtotal">
-              <Box>
-                <span>SUBTOTAL</span>
+              <Box className="basket-shipping">
+                <ShoppingBagOutlinedIcon />
 
-                <p>
-                  Taxes and shipping calculated at
-                  checkout
-                </p>
+                <span>
+                  FREE SHIPPING ON ORDERS OVER{" "}
+                  <strong>$100</strong>
+                </span>
               </Box>
-
-              <strong>
-                ${subtotal}.00
-              </strong>
-            </Box>
-
-            <Stack
-              direction="row"
-              className="basket-buttons"
-            >
-              <button
-                type="button"
-                className="basket-view-button"
-              >
-                VIEW BAG
-              </button>
-
-              <button
-                type="button"
-                className="basket-checkout-button"
-              >
-                CHECKOUT
-                <span>→</span>
-              </button>
-            </Stack>
-          </Box>
-
-          <Box className="basket-shipping">
-            <ShoppingBagOutlinedIcon />
-
-            <span>
-              FREE SHIPPING ON ORDERS OVER{" "}
-              <strong>$200</strong>
-            </span>
-          </Box>
+            </>
+          )}
         </Box>
       </Menu>
     </Box>

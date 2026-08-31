@@ -16,12 +16,13 @@ import { ProductCollection } from "../../../libs/enums/product.enum";
 
 import { retrieveProducts } from "./selector";
 import { setProducts } from "./slice";
+import { CartItem } from "../../../libs/types/search";
 
 const productsRetriever = createSelector(
   retrieveProducts,
   (products) => ({
     products,
-  })
+  }),
 );
 
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -29,11 +30,17 @@ const actionDispatch = (dispatch: Dispatch) => ({
     dispatch(setProducts(data)),
 });
 
-export default function Products() {
+interface ProductsProps {
+  onAdd: (item: CartItem) => void;
+}
+
+export default function Products({
+  onAdd,
+}: ProductsProps) {
   const { products } = useSelector(productsRetriever);
 
   const { setProducts } = actionDispatch(
-    useDispatch()
+    useDispatch(),
   );
 
   const [search, setSearch] = useState("");
@@ -41,13 +48,13 @@ export default function Products() {
     useState("ALL");
   const [sort, setSort] = useState("createdAt");
   const [favoriteIds, setFavoriteIds] = useState<string[]>(
-    []
+    [],
   );
 
   const loadProducts = async (
     category: string,
     searchValue: string,
-    sortValue: string
+    sortValue: string,
   ) => {
     try {
       const productService = new ProductService();
@@ -75,7 +82,8 @@ export default function Products() {
     try {
       const favoriteService = new FavoriteService();
 
-      const data = await favoriteService.getFavorites();
+      const data =
+        await favoriteService.getFavorites();
 
       const ids = data
         .map((item) => {
@@ -100,7 +108,7 @@ export default function Products() {
     loadProducts(
       selectedCategory,
       search,
-      sort
+      sort,
     );
 
     loadFavorites();
@@ -112,24 +120,22 @@ export default function Products() {
     loadProducts(
       category,
       search,
-      sort
+      sort,
     );
   };
 
-  const handleSearch = (
-    value: string
-  ) => {
+  const handleSearch = (value: string) => {
     setSearch(value);
 
     loadProducts(
       selectedCategory,
       value,
-      sort
+      sort,
     );
   };
 
   const handleSort = (
-    event: React.ChangeEvent<HTMLSelectElement>
+    event: React.ChangeEvent<HTMLSelectElement>,
   ) => {
     const value = event.target.value;
 
@@ -138,36 +144,37 @@ export default function Products() {
     loadProducts(
       selectedCategory,
       search,
-      value
+      value,
     );
   };
 
   const toggleFavorite = async (
     event: React.MouseEvent,
-    productId: string
+    productId: string,
   ) => {
     event.preventDefault();
     event.stopPropagation();
 
     try {
-      const favoriteService = new FavoriteService();
+      const favoriteService =
+        new FavoriteService();
 
       const isFavorite =
         favoriteIds.includes(productId);
 
       if (isFavorite) {
         await favoriteService.removeFavorite(
-          productId
+          productId,
         );
 
         setFavoriteIds((current) =>
           current.filter(
-            (id) => id !== productId
-          )
+            (id) => id !== productId,
+          ),
         );
       } else {
         await favoriteService.addFavorite(
-          productId
+          productId,
         );
 
         setFavoriteIds((current) => [
@@ -178,7 +185,7 @@ export default function Products() {
     } catch (err) {
       console.log(
         "TOGGLE FAVORITE ERROR:",
-        err
+        err,
       );
     }
   };
@@ -221,7 +228,7 @@ export default function Products() {
             }
             onClick={() =>
               handleCategory(
-                ProductCollection.T_SHIRT
+                ProductCollection.T_SHIRT,
               )
             }
           >
@@ -238,7 +245,7 @@ export default function Products() {
             }
             onClick={() =>
               handleCategory(
-                ProductCollection.PANTS
+                ProductCollection.PANTS,
               )
             }
           >
@@ -255,7 +262,7 @@ export default function Products() {
             }
             onClick={() =>
               handleCategory(
-                ProductCollection.JEANS
+                ProductCollection.JEANS,
               )
             }
           >
@@ -272,7 +279,7 @@ export default function Products() {
             }
             onClick={() =>
               handleCategory(
-                ProductCollection.SHOES
+                ProductCollection.SHOES,
               )
             }
           >
@@ -289,7 +296,7 @@ export default function Products() {
             }
             onClick={() =>
               handleCategory(
-                ProductCollection.COAT
+                ProductCollection.COAT,
               )
             }
           >
@@ -306,7 +313,7 @@ export default function Products() {
             }
             onClick={() =>
               handleCategory(
-                ProductCollection.SET
+                ProductCollection.SET,
               )
             }
           >
@@ -323,7 +330,7 @@ export default function Products() {
             }
             onClick={() =>
               handleCategory(
-                ProductCollection.ACCESSORIES
+                ProductCollection.ACCESSORIES,
               )
             }
           >
@@ -343,7 +350,7 @@ export default function Products() {
                 value={search}
                 onChange={(event) =>
                   handleSearch(
-                    event.target.value
+                    event.target.value,
                   )
                 }
                 placeholder="Search products..."
@@ -360,11 +367,11 @@ export default function Products() {
                 onChange={handleSort}
               >
                 <option value="createdAt">
-                  Newest
+                  New
                 </option>
 
                 <option value="productPrice">
-                  Price Low
+                  Price 
                 </option>
               </select>
             </Box>
@@ -383,7 +390,7 @@ export default function Products() {
 
                 const isFavorite =
                   favoriteIds.includes(
-                    product._id
+                    product._id,
                   );
 
                 return (
@@ -419,7 +426,7 @@ export default function Products() {
                         onClick={(event) =>
                           toggleFavorite(
                             event,
-                            product._id
+                            product._id,
                           )
                         }
                       >
@@ -490,7 +497,7 @@ export default function Products() {
                     </Box>
                   </Link>
                 );
-              }
+              },
             )
           ) : (
             <Box className="no-data">

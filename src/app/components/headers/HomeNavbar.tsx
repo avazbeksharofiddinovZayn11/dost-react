@@ -1,7 +1,23 @@
 import { Box, Stack } from "@mui/material";
 import { Link } from "react-router-dom";
+import Basket from "./Basket";
+import { CartItem } from "../../../libs/types/search";
 
-export default function HomeNavbar() {
+interface HomeNavbarProps {
+  cartItems: CartItem[];
+  onAdd: (item: CartItem) => void;
+  onRemove: (item: CartItem) => void;
+  onDelete: (item: CartItem) => void;
+  onDeleteAll: () => void;
+}
+
+export default function HomeNavbar({
+  cartItems,
+  onAdd,
+  onRemove,
+  onDelete,
+  onDeleteAll,
+}: HomeNavbarProps) {
   return (
     <div className="home-hero">
       <Stack
@@ -42,7 +58,9 @@ export default function HomeNavbar() {
             </Link>
 
             <Link
-              className="signup-button" to={""}            >
+              to="/signup"
+              className="signup-button"
+            >
               SIGN UP
             </Link>
           </Box>
@@ -52,11 +70,22 @@ export default function HomeNavbar() {
           <div
             className="logo-img"
             style={{
-              backgroundImage: "url(/img/foto.jpeg)",
+              backgroundImage:
+                "url(/img/foto.jpeg)",
             }}
           />
         </Stack>
       </Stack>
+
+      <div className="home-navbar-basket">
+        <Basket
+          cartItems={cartItems}
+          onAdd={onAdd}
+          onRemove={onRemove}
+          onDelete={onDelete}
+          onDeleteAll={onDeleteAll}
+        />
+      </div>
     </div>
   );
 }

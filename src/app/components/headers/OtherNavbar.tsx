@@ -1,12 +1,30 @@
-import { Link } from "react-router-dom";
 import { Container, Stack } from "@mui/material";
+import { Link } from "react-router-dom";
 import Basket from "./Basket";
+import { CartItem } from "../../../libs/types/search";
 
-export default function OtherNavbar() {
+interface OtherNavbarProps {
+  cartItems: CartItem[];
+  onAdd: (item: CartItem) => void;
+  onRemove: (item: CartItem) => void;
+  onDelete: (item: CartItem) => void;
+  onDeleteAll: () => void;
+}
+
+export default function OtherNavbar({
+  cartItems,
+  onAdd,
+  onRemove,
+  onDelete,
+  onDeleteAll,
+}: OtherNavbarProps) {
   return (
     <header className="other-navbar">
       <Container className="other-navbar-container">
-        <Link to="/" className="other-navbar-logo-link">
+        <Link
+          to="/"
+          className="other-navbar-logo-link"
+        >
           <img
             className="other-navbar-logo"
             src="/icons/zayn-logo.png"
@@ -22,7 +40,9 @@ export default function OtherNavbar() {
             direction="row"
             className="other-navbar-links"
           >
-            <Link to="/">HOME</Link>
+            <Link to="/">
+              HOME
+            </Link>
 
             <Link to="/products">
               PRODUCTS
@@ -49,7 +69,13 @@ export default function OtherNavbar() {
               MY PAGE
             </Link>
 
-            <Basket />
+            <Basket
+              cartItems={cartItems}
+              onAdd={onAdd}
+              onRemove={onRemove}
+              onDelete={onDelete}
+              onDeleteAll={onDeleteAll}
+            />
 
             <button
               type="button"

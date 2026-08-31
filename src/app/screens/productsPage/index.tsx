@@ -1,45 +1,16 @@
-import { useEffect } from "react";
 import { Route, Switch, useRouteMatch } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { Dispatch } from "@reduxjs/toolkit";
-
 import Products from "./Products";
 import ChosenProduct from "./ChosenProduct";
+import { CartItem } from "../../../libs/types/search";
 
-import ProductService from "../../services/ProductService";
-import { setProducts } from "./slice";
+interface ProductsPageProps {
+  onAdd: (item: CartItem) => void;
+}
 
-import "../../../css/products.css";
-
-const actionDispatch = (dispatch: Dispatch) => ({
-  setProducts: (data: any[]) =>
-    dispatch(setProducts(data)),
-});
-
-export default function ProductsPage() {
+export default function ProductsPage({
+  onAdd,
+}: ProductsPageProps) {
   const products = useRouteMatch();
-
-  const { setProducts } = actionDispatch(
-    useDispatch()
-  );
-
-  useEffect(() => {
-    const productService = new ProductService();
-
-    productService
-      .getProducts({
-        page: 1,
-        limit: 12,
-        order: "createdAt",
-      })
-      .then((data) => {
-        console.log("PRODUCTS:", data);
-        setProducts(data);
-      })
-      .catch((err) => {
-        console.log("PRODUCTS ERROR:", err);
-      });
-  }, [setProducts]);
 
   return (
     <div className="products-page">
@@ -52,7 +23,7 @@ export default function ProductsPage() {
         </Route>
 
         <Route exact path={products.path}>
-          <Products />
+          <Products onAdd={onAdd} />
         </Route>
       </Switch>
     </div>
