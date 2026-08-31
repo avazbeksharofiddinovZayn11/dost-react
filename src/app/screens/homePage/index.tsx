@@ -16,9 +16,11 @@ import {
   setsaleProduct,
 } from "./slice";
 
-import { Product } from "../../../libs/types/product";
 import ProductService from "../../services/ProductService";
+import { Product } from "../../../libs/types/product";
 import { ProductCollection } from "../../../libs/enums/product.enum";
+
+import "../../../css/home.css";
 
 const actionDispatch = (dispatch: Dispatch) => ({
   setfeaturedStyles: (data: Product[]) =>
@@ -35,21 +37,23 @@ const actionDispatch = (dispatch: Dispatch) => ({
 });
 
 export default function HomePage() {
+  const dispatch = useDispatch();
+
   const {
     setfeaturedStyles,
     setshopByCategory,
     setsetCollection,
     setsaleProduct,
-  } = actionDispatch(useDispatch());
+  } = actionDispatch(dispatch);
 
   useEffect(() => {
-    const product = new ProductService();
+    const productService = new ProductService();
 
-    product
+    productService
       .getProducts({
         page: 1,
-        limit: 4,
-        order: "productViews",
+        limit: 8,
+        order: "productRating",
       })
       .then((data) => {
         setfeaturedStyles(data);
@@ -58,10 +62,10 @@ export default function HomePage() {
         console.log("FEATURED STYLES ERROR:", err);
       });
 
-    product
+    productService
       .getProducts({
         page: 1,
-        limit: 8,
+        limit: 12,
         order: "createdAt",
       })
       .then((data) => {
@@ -71,32 +75,32 @@ export default function HomePage() {
         console.log("SHOP BY CATEGORY ERROR:", err);
       });
 
-    product
+    productService
       .getProducts({
         page: 1,
         limit: 4,
-        order: "productViews",
+        order: "createdAt",
         productCollection: ProductCollection.SET,
       })
       .then((data) => {
-        console.log("SET COLLECTION:", data);
         setsetCollection(data);
       })
       .catch((err) => {
         console.log("SET COLLECTION ERROR:", err);
       });
 
-    product
+    productService
       .getProducts({
         page: 1,
         limit: 8,
         order: "createdAt",
+        isSale: true,
       })
       .then((data) => {
         setsaleProduct(data);
       })
       .catch((err) => {
-        console.log("SALE PRODUCT ERROR:", err);
+        console.log("SALE PRODUCTS ERROR:", err);
       });
   }, []);
 
@@ -162,4 +166,3 @@ export default function HomePage() {
     </div>
   );
 }
-

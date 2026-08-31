@@ -1,14 +1,14 @@
 import { Box, Container, Stack } from "@mui/material";
-import { NavLink } from "react-router-dom";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
+import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 import { retrieveshopByCategory } from "./selector";
 import { Product } from "../../../libs/types/product";
 import { serverApi } from "../../../libs/config";
-import React from "react";
 
 const shopByCategoryRetriever = createSelector(
   retrieveshopByCategory,
@@ -23,29 +23,68 @@ export default function ShopByCategory() {
   );
 
   const itemsPerPage = 4;
+  const [startIndex, setStartIndex] = useState(0);
 
-  const totalPages = Math.ceil(
-    shopByCategory.length / itemsPerPage
+  const uniqueCategories = Array.from(
+    new Map(
+      shopByCategory.map((product: Product) => [
+        product.productCollection,
+        product,
+      ])
+    ).values()
   );
-
-  const [page, setPage] = React.useState(0);
-
-  const currentCategories = shopByCategory.slice(
-    page * itemsPerPage,
-    page * itemsPerPage + itemsPerPage
-  );
-
-  const previousPage = () => {
-    if (page > 0) {
-      setPage(page - 1);
-    }
-  };
 
   const nextPage = () => {
-    if (page < totalPages - 1) {
-      setPage(page + 1);
-    }
+    setStartIndex((current) => {
+      if (
+        current >=
+        uniqueCategories.length - itemsPerPage
+      ) {
+        return 0;
+      }
+
+      return current + 1;
+    });
   };
+
+  const previousPage = () => {
+    setStartIndex((current) => {
+      if (current <= 0) {
+        return Math.max(
+          uniqueCategories.length - itemsPerPage,
+          0
+        );
+      }
+
+      return current - 1;
+    });
+  };
+
+  useEffect(() => {
+    if (uniqueCategories.length <= itemsPerPage) {
+      return;
+    }
+
+    const interval = setInterval(() => {
+      setStartIndex((current) => {
+        if (
+          current >=
+          uniqueCategories.length - itemsPerPage
+        ) {
+          return 0;
+        }
+
+        return current + 1;
+      });
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [uniqueCategories.length]);
+
+  const currentCategories = uniqueCategories.slice(
+    startIndex,
+    startIndex + itemsPerPage
+  );
 
   return (
     <section className="shop-category">
@@ -65,7 +104,9 @@ export default function ShopByCategory() {
             type="button"
             className="category-arrow category-arrow-left"
             onClick={previousPage}
-            disabled={page === 0}
+            disabled={
+              uniqueCategories.length <= itemsPerPage
+            }
             aria-label="Previous"
           >
             <ArrowBackIosNewIcon />
@@ -81,10 +122,10 @@ export default function ShopByCategory() {
                     : "";
 
                 return (
-                  <NavLink
-                    to="/products"
+                  <Link
+                    to={`/products?category=${product.productCollection}`}
                     className="category-card"
-                    key={product._id}
+                    key={product.productCollection}
                   >
                     <Box
                       className="category-card-image"
@@ -103,7 +144,7 @@ export default function ShopByCategory() {
                         <span>→</span>
                       </Box>
                     </Box>
-                  </NavLink>
+                  </Link>
                 );
               })
             ) : (
@@ -118,8 +159,7 @@ export default function ShopByCategory() {
             className="category-arrow category-arrow-right"
             onClick={nextPage}
             disabled={
-              page === totalPages - 1 ||
-              totalPages === 0
+              uniqueCategories.length <= itemsPerPage
             }
             aria-label="Next"
           >

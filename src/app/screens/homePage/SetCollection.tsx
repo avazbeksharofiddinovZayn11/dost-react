@@ -1,7 +1,7 @@
 import { Box, Container, Stack } from "@mui/material";
+import { Link, useHistory } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { Link } from "react-router-dom";
 
 import { retrievesetCollection } from "./selector";
 import { Product } from "../../../libs/types/product";
@@ -18,6 +18,12 @@ export default function SetCollection() {
   const { setCollection } = useSelector(
     setCollectionRetriever
   );
+
+  const history = useHistory();
+
+  const viewAll = () => {
+    history.push("/products?category=SET");
+  };
 
   return (
     <section className="set-collection">
@@ -46,7 +52,7 @@ export default function SetCollection() {
 
                 return (
                   <Link
-                    to="/products"
+                    to={`/product/${product._id}`}
                     className="set-collection-card"
                     key={product._id}
                   >
@@ -75,6 +81,17 @@ export default function SetCollection() {
                 Set collection is not available!
               </Box>
             )}
+          </Box>
+
+          <Box className="set-collection-view-all-wrapper">
+            <button
+              type="button"
+              className="set-collection-view-all"
+              onClick={viewAll}
+            >
+              <span>VIEW ALL</span>
+              <strong>→</strong>
+            </button>
           </Box>
         </Stack>
       </Container>

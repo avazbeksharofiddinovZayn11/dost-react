@@ -1,7 +1,7 @@
 .featured-frame {
   width: 100%;
   padding: 80px 0;
-  background: #f5f3ef;
+  background: #fbf8ef;
 }
 
 .featured-section {
@@ -71,10 +71,11 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 30%;
+  height: 45%;
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.28),
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.18) 45%,
     transparent
   );
   pointer-events: none;
@@ -91,7 +92,6 @@
 .featured-card:hover .featured-image img {
   transform: scale(1.04);
 }
-
 .featured-info {
   padding: 16px 4px 0;
 }

@@ -4,9 +4,9 @@ import StarIcon from "@mui/icons-material/Star";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { Link } from "react-router-dom";
-
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
+import { useEffect, useState } from "react";
 
 import { retrievefeaturedStyles } from "./selector";
 import { Product } from "../../../libs/types/product";
@@ -22,6 +22,49 @@ const featuredStylesRetriever = createSelector(
 export default function FeaturedStyles() {
   const { featuredStyles } = useSelector(
     featuredStylesRetriever
+  );
+
+  const itemsPerPage = 4;
+  const [startIndex, setStartIndex] = useState(0);
+
+  const nextPage = () => {
+    setStartIndex((current) => {
+      if (current >= featuredStyles.length - itemsPerPage) {
+        return 0;
+      }
+
+      return current + 1;
+    });
+  };
+
+  const previousPage = () => {
+    setStartIndex((current) => {
+      if (current <= 0) {
+        return Math.max(
+          featuredStyles.length - itemsPerPage,
+          0
+        );
+      }
+
+      return current - 1;
+    });
+  };
+
+  useEffect(() => {
+    if (featuredStyles.length <= itemsPerPage) {
+      return;
+    }
+
+    const interval = setInterval(() => {
+      nextPage();
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [featuredStyles.length]);
+
+  const currentProducts = featuredStyles.slice(
+    startIndex,
+    startIndex + itemsPerPage
   );
 
   return (
@@ -42,15 +85,18 @@ export default function FeaturedStyles() {
 
           <Box className="featured-slider">
             <button
+              type="button"
               className="featured-arrow featured-arrow-left"
+              onClick={previousPage}
+              disabled={featuredStyles.length <= itemsPerPage}
               aria-label="Previous"
             >
               <ArrowBackIosNewIcon />
             </button>
 
             <Box className="featured-cards">
-              {featuredStyles.length !== 0 ? (
-                featuredStyles.map((product: Product) => {
+              {currentProducts.length !== 0 ? (
+                currentProducts.map((product: Product) => {
                   const imagePath =
                     product.productImages &&
                     product.productImages.length > 0
@@ -59,7 +105,7 @@ export default function FeaturedStyles() {
 
                   return (
                     <Link
-                      to="/products"
+                      to={`/product/${product._id}`}
                       className="featured-card"
                       key={product._id}
                     >
@@ -113,7 +159,10 @@ export default function FeaturedStyles() {
             </Box>
 
             <button
+              type="button"
               className="featured-arrow featured-arrow-right"
+              onClick={nextPage}
+              disabled={featuredStyles.length <= itemsPerPage}
               aria-label="Next"
             >
               <ArrowForwardIosIcon />
