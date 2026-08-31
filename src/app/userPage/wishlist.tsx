@@ -1,53 +1,70 @@
 import { Box, Container } from "@mui/material";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
-const products = [
-  {
-    id: 1,
-    name: "Classic Jacket",
-    category: "JACKETS",
-    price: 120,
-    image: "/img/jacket.jpeg",
-  },
-  {
-    id: 2,
-    name: "Modern T-Shirt",
-    category: "T-SHIRTS",
-    price: 45,
-    image: "/img/t-shirt.jpeg",
-  },
-  {
-    id: 3,
-    name: "Tailored Trousers",
-    category: "TROUSERS",
-    price: 85,
-    image: "/img/shim.jpeg",
-  },
-  {
-    id: 4,
-    name: "Street Style",
-    category: "NEW COLLECTION",
-    price: 95,
-    image: "/img/hoodiee.jpeg",
-  },
-  {
-    id: 5,
-    name: "Essential Fit",
-    category: "EVERYDAY",
-    price: 110,
-    image: "/img/nike.jpeg",
-  },
-  {
-    id: 6,
-    name: "Modern Look",
-    category: "ACCESSORIES",
-    price: 60,
-    image: "/img/acses.jpeg",
-  },
-];
+import FavoriteService from "../services/FavoriteService";
+import { Product } from "../../libs/types/product";
+import { serverApi } from "../../libs/config";
 
-export default function WishlistPage() {
+interface FavoriteItem {
+  _id: string;
+  memberId: string;
+  productId: Product;
+}
+
+export default function FavoritesPage() {
+  const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const getFavorites = async () => {
+    try {
+      const favoriteService = new FavoriteService();
+
+      const data = await favoriteService.getFavorites();
+
+      setFavorites(data);
+    } catch (err) {
+      console.log("GET FAVORITES ERROR:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const removeFavorite = async (productId: string) => {
+    try {
+      const favoriteService = new FavoriteService();
+
+      await favoriteService.removeFavorite(productId);
+
+      setFavorites((current) =>
+        current.filter(
+          (favorite) =>
+            favorite.productId._id !== productId
+        )
+      );
+    } catch (err) {
+      console.log("REMOVE FAVORITE ERROR:", err);
+    }
+  };
+
+  useEffect(() => {
+    getFavorites();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="wishlist-page">
+        <Container className="wishlist-container">
+          <Box className="wishlist-empty">
+            Loading...
+          </Box>
+        </Container>
+      </div>
+    );
+  }
+
   return (
     <div className="wishlist-page">
       <Container className="wishlist-container">
@@ -56,48 +73,79 @@ export default function WishlistPage() {
 
           <h1>WISHLIST</h1>
 
-          <p>6 products likes</p>
+          <p>{favorites.length} products likes</p>
         </Box>
 
-        <Box className="wishlist-grid">
-          {products.map((product) => (
-            <Box
-              className="wishlist-card"
-              key={product.id}
-            >
-              <div className="wishlist-image">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                />
-              </div>
+        {favorites.length !== 0 ? (
+          <Box className="wishlist-grid">
+            {favorites.map((favorite) => {
+              const product = favorite.productId;
 
-              <Box className="wishlist-info">
-                <span>{product.category}</span>
+              const imagePath =
+                product.productImages &&
+                product.productImages.length > 0
+                  ? `${serverApi}/${product.productImages[0]}`
+                  : "";
 
-                <div className="wishlist-name">
-                  {product.name}
-                </div>
-
-                <strong>${product.price}</strong>
-
-                <Box className="wishlist-actions">
-                  <button type="button">
-                    <ShoppingBagOutlinedIcon />
-                    ADD TO CART
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-label="Remove"
+              return (
+                <Box
+                  className="wishlist-card"
+                  key={favorite._id}
+                >
+                  <Link
+                    to={`/products/${product._id}`}
+                    className="wishlist-image"
                   >
-                    <DeleteOutlineIcon />
-                  </button>
+                    <img
+                      src={imagePath}
+                      alt={product.productName}
+                    />
+                  </Link>
+
+                  <Box className="wishlist-info">
+                    <span>
+                      {product.productCollection}
+                    </span>
+
+                    <Link
+                      to={`/products/${product._id}`}
+                      className="wishlist-name"
+                    >
+                      {product.productName}
+                    </Link>
+
+                    <strong>
+                      ${product.productPrice}
+                    </strong>
+
+                    <Box className="wishlist-actions">
+                      <button type="button">
+                        <ShoppingBagOutlinedIcon />
+                        ADD TO CART
+                      </button>
+
+                      <button
+                        type="button"
+                        aria-label="Remove"
+                        onClick={() =>
+                          removeFavorite(
+                            product._id
+                          )
+                        }
+                      >
+                        <DeleteOutlineIcon />
+                      </button>
+                    </Box>
+                  </Box>
                 </Box>
-              </Box>
-            </Box>
-          ))}
-        </Box>
+              );
+            })}
+          </Box>
+        ) : (
+          <Box className="wishlist-empty">
+            Your wishlist is empty
+          </Box>
+        )}
       </Container>
     </div>
   );

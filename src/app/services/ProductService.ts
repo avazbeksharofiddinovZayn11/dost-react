@@ -1,6 +1,9 @@
 import axios from "axios";
 import { serverApi } from "../../libs/config";
-import { Product, ProductInquiry } from "../../libs/types/product";
+import {
+  Product,
+  ProductInquiry,
+} from "../../libs/types/product";
 
 class ProductService {
   private readonly path: string;
@@ -9,7 +12,9 @@ class ProductService {
     this.path = serverApi;
   }
 
-  public async getProducts(input: ProductInquiry): Promise<Product[]> {
+  public async getProducts(
+    input: ProductInquiry
+  ): Promise<Product[]> {
     try {
       let url = `${this.path}/product/all?order=${input.order}&page=${input.page}&limit=${input.limit}`;
 
@@ -32,6 +37,23 @@ class ProductService {
       return result.data.result;
     } catch (err) {
       console.log("Error, getProducts:", err);
+      throw err;
+    }
+  }
+
+  public async getProduct(
+    id: string
+  ): Promise<Product> {
+    try {
+      const result = await axios.get(
+        `${this.path}/product/${id}`
+      );
+
+      console.log("getProduct:", result.data);
+
+      return result.data.result;
+    } catch (err) {
+      console.log("Error, getProduct:", err);
       throw err;
     }
   }

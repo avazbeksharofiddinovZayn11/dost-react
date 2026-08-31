@@ -1,23 +1,21 @@
 import { Member } from "./member";
 import { Product } from "./product";
 
-/** REACT APP STATE **/
-
 export interface AppRootState {
   homePage: HomePageState;
+  productsPage: ProductsPageState;
 }
-
-/** HOME PAGE **/
 
 export interface HomePageState {
   featuredStyles: Product[];
   shopByCategory: Product[];
   setCollection: Product[];
   saleProduct: Product[];
-
 }
 
-/** PRODUCT PAGE **/
-
-/** ORDER PAGE **/
+export interface ProductsPageState {
+  zaynshop: Member | null;
+  chosenProduct: Product | null;
+  products: Product[];
+}
 

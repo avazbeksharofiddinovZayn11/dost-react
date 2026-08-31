@@ -1,121 +1,188 @@
 import { Box, Container, Rating } from "@mui/material";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { createSelector } from "reselect";
+import { Dispatch } from "@reduxjs/toolkit";
 
-const products = [
-  {
-    id: 1,
-    name: "Classic Jacket",
-    category: "JACKETS",
-    price: 120,
-    rating: 4.8,
-    image: "/img/jacket.jpeg",
-    label: "NEW",
-  },
-  {
-    id: 2,
-    name: "Modern T-Shirt",
-    category: "T-SHIRTS",
-    price: 45,
-    rating: 4.6,
-    image: "/img/t-shirt.jpeg",
-    label: "NEW",
-  },
-  {
-    id: 3,
-    name: "Tailored Trousers",
-    category: "TROUSERS",
-    price: 85,
-    rating: 4.9,
-    image: "/img/shim.jpeg",
-    label: "BESTSELLER",
-  },
-  {
-    id: 4,
-    name: "Street Style",
-    category: "NEW COLLECTION",
-    price: 95,
-    rating: 4.7,
-    image: "/img/hoodiee.jpeg",
-    label: "NEW",
-  },
-  {
-    id: 5,
-    name: "Essential Fit",
-    category: "EVERYDAY",
-    price: 110,
-    oldPrice: 135,
-    rating: 4.5,
-    image: "/img/nike.jpeg",
-    label: "SALE",
-  },
-  {
-    id: 6,
-    name: "Modern Look",
-    category: "ACCESSORIES",
-    price: 60,
-    oldPrice: 75,
-    rating: 4.4,
-    image: "/img/acses.jpeg",
-    label: "SALE",
-  },
-  {
-    id: 7,
-    name: "Modern Jeans",
-    category: "JEANS",
-    price: 75,
-    oldPrice: 95,
-    rating: 4.8,
-    image: "/img/jeans.jpeg",
-    label: "SALE",
-  },
-  {
-    id: 8,
-    name: "Smart Set",
-    category: "SETS",
-    price: 150,
-    rating: 4.7,
-    image: "/img/smart-set.jpeg",
-    label: "NEW",
-  },
-  {
-    id: 9,
-    name: "Street Set",
-    category: "SETS",
-    price: 140,
-    rating: 4.6,
-    image: "/img/street-set.jpeg",
-    label: "NEW",
-  },
-  {
-    id: 10,
-    name: "Casual Set",
-    category: "SETS",
-    price: 125,
-    rating: 4.5,
-    image: "/img/casual-set.jpeg",
-    label: "NEW",
-  },
-  {
-    id: 11,
-    name: "Sweatpants Set",
-    category: "SETS",
-    price: 110,
-    oldPrice: 135,
-    rating: 4.3,
-    image: "/img/sweatpants-set.jpeg",
-    label: "SALE",
-  },
-  {
-    id: 12,
-    name: "Linen Shirt",
-    category: "SHIRTS",
-    price: 80,
-    rating: 4.7,
-    image: "/img/linen.jpeg",
-    label: "NEW",
-  },
-];
+import ProductService from "../../services/ProductService";
+import FavoriteService from "../../services/FavoriteService";
+
+import { Product } from "../../../libs/types/product";
+import { serverApi } from "../../../libs/config";
+import { ProductCollection } from "../../../libs/enums/product.enum";
+
+import { retrieveProducts } from "./selector";
+import { setProducts } from "./slice";
+
+const productsRetriever = createSelector(
+  retrieveProducts,
+  (products) => ({
+    products,
+  })
+);
+
+const actionDispatch = (dispatch: Dispatch) => ({
+  setProducts: (data: Product[]) =>
+    dispatch(setProducts(data)),
+});
 
 export default function Products() {
+  const { products } = useSelector(productsRetriever);
+
+  const { setProducts } = actionDispatch(
+    useDispatch()
+  );
+
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] =
+    useState("ALL");
+  const [sort, setSort] = useState("createdAt");
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(
+    []
+  );
+
+  const loadProducts = async (
+    category: string,
+    searchValue: string,
+    sortValue: string
+  ) => {
+    try {
+      const productService = new ProductService();
+
+      const data = await productService.getProducts({
+        page: 1,
+        limit: 50,
+        order: sortValue,
+        ...(category !== "ALL" && {
+          productCollection:
+            category as ProductCollection,
+        }),
+        ...(searchValue.trim() && {
+          search: searchValue.trim(),
+        }),
+      });
+
+      setProducts(data);
+    } catch (err) {
+      console.log("PRODUCTS ERROR:", err);
+    }
+  };
+
+  const loadFavorites = async () => {
+    try {
+      const favoriteService = new FavoriteService();
+
+      const data = await favoriteService.getFavorites();
+
+      const ids = data
+        .map((item) => {
+          if (
+            item.productId &&
+            typeof item.productId === "object"
+          ) {
+            return item.productId._id;
+          }
+
+          return item.productId;
+        })
+        .filter(Boolean);
+
+      setFavoriteIds(ids);
+    } catch (err) {
+      console.log("FAVORITES ERROR:", err);
+    }
+  };
+
+  useEffect(() => {
+    loadProducts(
+      selectedCategory,
+      search,
+      sort
+    );
+
+    loadFavorites();
+  }, []);
+
+  const handleCategory = (category: string) => {
+    setSelectedCategory(category);
+
+    loadProducts(
+      category,
+      search,
+      sort
+    );
+  };
+
+  const handleSearch = (
+    value: string
+  ) => {
+    setSearch(value);
+
+    loadProducts(
+      selectedCategory,
+      value,
+      sort
+    );
+  };
+
+  const handleSort = (
+    event: React.ChangeEvent<HTMLSelectElement>
+  ) => {
+    const value = event.target.value;
+
+    setSort(value);
+
+    loadProducts(
+      selectedCategory,
+      search,
+      value
+    );
+  };
+
+  const toggleFavorite = async (
+    event: React.MouseEvent,
+    productId: string
+  ) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    try {
+      const favoriteService = new FavoriteService();
+
+      const isFavorite =
+        favoriteIds.includes(productId);
+
+      if (isFavorite) {
+        await favoriteService.removeFavorite(
+          productId
+        );
+
+        setFavoriteIds((current) =>
+          current.filter(
+            (id) => id !== productId
+          )
+        );
+      } else {
+        await favoriteService.addFavorite(
+          productId
+        );
+
+        setFavoriteIds((current) => [
+          ...current,
+          productId,
+        ]);
+      }
+    } catch (err) {
+      console.log(
+        "TOGGLE FAVORITE ERROR:",
+        err
+      );
+    }
+  };
+
   return (
     <div className="products">
       <Container className="products-container">
@@ -130,12 +197,138 @@ export default function Products() {
         </Box>
 
         <Box className="products-categories">
-          <button type="button">ALL</button>
-          <button type="button">NEW COLLECTION</button>
-          <button type="button">SUITS</button>
-          <button type="button">T-SHIRTS</button>
-          <button type="button">TROUSERS</button>
-          <button type="button">ACCESSORIES</button>
+          <button
+            type="button"
+            className={
+              selectedCategory === "ALL"
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              handleCategory("ALL")
+            }
+          >
+            ALL
+          </button>
+
+          <button
+            type="button"
+            className={
+              selectedCategory ===
+              ProductCollection.T_SHIRT
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              handleCategory(
+                ProductCollection.T_SHIRT
+              )
+            }
+          >
+            T-SHIRTS
+          </button>
+
+          <button
+            type="button"
+            className={
+              selectedCategory ===
+              ProductCollection.PANTS
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              handleCategory(
+                ProductCollection.PANTS
+              )
+            }
+          >
+            PANTS
+          </button>
+
+          <button
+            type="button"
+            className={
+              selectedCategory ===
+              ProductCollection.JEANS
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              handleCategory(
+                ProductCollection.JEANS
+              )
+            }
+          >
+            JEANS
+          </button>
+
+          <button
+            type="button"
+            className={
+              selectedCategory ===
+              ProductCollection.SHOES
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              handleCategory(
+                ProductCollection.SHOES
+              )
+            }
+          >
+            SHOES
+          </button>
+
+          <button
+            type="button"
+            className={
+              selectedCategory ===
+              ProductCollection.COAT
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              handleCategory(
+                ProductCollection.COAT
+              )
+            }
+          >
+            COAT
+          </button>
+
+          <button
+            type="button"
+            className={
+              selectedCategory ===
+              ProductCollection.SET
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              handleCategory(
+                ProductCollection.SET
+              )
+            }
+          >
+            SET
+          </button>
+
+          <button
+            type="button"
+            className={
+              selectedCategory ===
+              ProductCollection.ACCESSORIES
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              handleCategory(
+                ProductCollection.ACCESSORIES
+              )
+            }
+          >
+            ACCESSORIES
+          </button>
         </Box>
 
         <Box className="products-toolbar">
@@ -147,8 +340,13 @@ export default function Products() {
             <Box className="products-search">
               <input
                 type="text"
+                value={search}
+                onChange={(event) =>
+                  handleSearch(
+                    event.target.value
+                  )
+                }
                 placeholder="Search products..."
-                readOnly
               />
 
               <span>⌕</span>
@@ -157,71 +355,148 @@ export default function Products() {
             <Box className="products-sort">
               <span>SORT BY:</span>
 
-              <select defaultValue="newest">
-                <option value="newest">Newest</option>
-                <option value="price-low">Price Low</option>
-                <option value="price-high">Price High</option>
+              <select
+                value={sort}
+                onChange={handleSort}
+              >
+                <option value="createdAt">
+                  Newest
+                </option>
+
+                <option value="productPrice">
+                  Price Low
+                </option>
               </select>
             </Box>
           </Box>
         </Box>
 
         <Box className="products-grid">
-          {products.map((product) => (
-            <Box
-              className="products-card"
-              key={product.id}
-            >
-              <Box className="products-image">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                />
+          {products.length !== 0 ? (
+            products.map(
+              (product: Product) => {
+                const imagePath =
+                  product.productImages &&
+                  product.productImages.length > 0
+                    ? `${serverApi}/${product.productImages[0]}`
+                    : "";
 
-                <Box className="products-label-badge">
-                  {product.label}
-                </Box>
+                const isFavorite =
+                  favoriteIds.includes(
+                    product._id
+                  );
 
-                <button
-                  type="button"
-                  className="products-wishlist"
-                  aria-label="Wishlist"
-                >
-                  ♡
-                </button>
-              </Box>
+                return (
+                  <Link
+                    to={`/products/${product._id}`}
+                    className="products-card"
+                    key={product._id}
+                  >
+                    <Box className="products-image">
+                      <img
+                        src={imagePath}
+                        alt={product.productName}
+                      />
 
-              <Box className="products-info">
-                <Box className="products-category">
-                  {product.category}
-                </Box>
+                      {product.isSale && (
+                        <Box className="products-label-badge">
+                          SALE
+                        </Box>
+                      )}
 
-                <Box className="products-name">
-                  {product.name}
-                </Box>
+                      <button
+                        type="button"
+                        className={
+                          isFavorite
+                            ? "products-wishlist liked"
+                            : "products-wishlist"
+                        }
+                        aria-label={
+                          isFavorite
+                            ? "Remove from favorites"
+                            : "Add to favorites"
+                        }
+                        onClick={(event) =>
+                          toggleFavorite(
+                            event,
+                            product._id
+                          )
+                        }
+                      >
+                        {isFavorite ? (
+                          <FavoriteIcon />
+                        ) : (
+                          <FavoriteBorderIcon />
+                        )}
+                      </button>
+                    </Box>
 
-                <Box className="products-rating">
-                  <Rating
-                    value={product.rating}
-                    precision={0.1}
-                    readOnly
-                  />
+                    <Box className="products-info">
+                      <Box className="products-category">
+                        {
+                          product.productCollection
+                        }
+                      </Box>
 
-                  <span>{product.rating}</span>
-                </Box>
+                      <Box className="products-name">
+                        {product.productName}
+                      </Box>
 
-                <Box className="products-price">
-                  {product.oldPrice && (
-                    <span>
-                      ${product.oldPrice}
-                    </span>
-                  )}
+                      <Box className="products-rating">
+                        <Rating
+                          value={
+                            product.productRating ||
+                            0
+                          }
+                          precision={0.1}
+                          readOnly
+                        />
 
-                  ${product.price}
-                </Box>
-              </Box>
+                        <span>
+                          {
+                            product.productRating ||
+                            0
+                          }
+                        </span>
+                      </Box>
+
+                      <Box className="products-price">
+                        {product.productOldPrice && (
+                          <span>
+                            $
+                            {
+                              product.productOldPrice
+                            }
+                          </span>
+                        )}
+
+                        $
+                        {
+                          product.productPrice
+                        }
+
+                        {product.isSale &&
+                          product.productDiscount >
+                            0 && (
+                            <b>
+                              -
+                              {
+                                product.productDiscount
+                              }
+                              %
+                            </b>
+                          )}
+                      </Box>
+                    </Box>
+                  </Link>
+                );
+              }
+            )
+          ) : (
+            <Box className="no-data">
+              Products are not available!
             </Box>
-          ))}
+          )}
         </Box>
       </Container>
     </div>

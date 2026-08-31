@@ -5,37 +5,23 @@ import {
 } from "../enums/product.enum";
 
 export interface Product {
-  productRating: number;
-
   _id: string;
-
   productStatus: ProductStatus;
-
   productCollection: ProductCollection;
-
   productName: string;
-
   productPrice: number;
-
-  productOldPrice?: number;
-
-  productDiscount?: number;
-
+  productOldPrice: number | null;
+  productDiscount: number;
+  isSale: boolean;
   productLeftCount: number;
-
   productSize: ProductSize;
-
-  productVolemu: number;
-
-  productDesc?: string;
-
+  productVolume: number | null;
+  productDesc: string;
   productImages: string[];
-
   productViews: number;
-
-  createdAt: Date;
-
-  updatedAt: Date;
+  productRating?: number;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface ProductInquiry {
