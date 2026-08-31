@@ -4,6 +4,7 @@ import StarIcon from "@mui/icons-material/Star";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { Link } from "react-router-dom";
+
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
 
@@ -15,87 +16,105 @@ const featuredStylesRetriever = createSelector(
   retrievefeaturedStyles,
   (featuredStyles) => ({
     featuredStyles,
-  }),
+  })
 );
 
 export default function FeaturedStyles() {
-  const { featuredStyles } = useSelector(featuredStylesRetriever);
+  const { featuredStyles } = useSelector(
+    featuredStylesRetriever
+  );
 
   return (
-    <div className='featured-frame'>
+    <div className="featured-frame">
       <Container>
-        <Stack className='featured-section'>
-          <Box className='featured-header'>
+        <Stack className="featured-section">
+          <Box className="featured-header">
             <Box>
-              <Box className='featured-label'>ZAYN COLLECTION</Box>
+              <Box className="featured-label">
+                ZAYN COLLECTION
+              </Box>
 
-              <Box className='featured-title'>Featured Styles</Box>
+              <Box className="featured-title">
+                Featured Styles
+              </Box>
             </Box>
           </Box>
 
-          <Box className='featured-slider'>
+          <Box className="featured-slider">
             <button
-              className='featured-arrow featured-arrow-left'
-              aria-label='Previous'
+              className="featured-arrow featured-arrow-left"
+              aria-label="Previous"
             >
               <ArrowBackIosNewIcon />
             </button>
 
-            <Box className='featured-cards'>
+            <Box className="featured-cards">
               {featuredStyles.length !== 0 ? (
-                featuredStyles.map((item: Product) => {
+                featuredStyles.map((product: Product) => {
                   const imagePath =
-                    item.productImages && item.productImages.length > 0
-                      ? `${serverApi}/${item.productImages[0]}`
+                    product.productImages &&
+                    product.productImages.length > 0
+                      ? `${serverApi}/${product.productImages[0]}`
                       : "";
 
                   return (
                     <Link
-                      to='/products'
-                      className='featured-card'
-                      key={item._id}
+                      to="/products"
+                      className="featured-card"
+                      key={product._id}
                     >
-                      <Box className='featured-image'>
-                        <img src={imagePath} alt={item.productName} />
+                      <Box className="featured-image">
+                        <img
+                          src={imagePath}
+                          alt={product.productName}
+                        />
                       </Box>
 
-                      <Box className='featured-info'>
-                        <Box className='featured-category'>
-                          {item.productCollection}
+                      <Box className="featured-info">
+                        <Box className="featured-category">
+                          {product.productCollection}
                         </Box>
 
-                        <Box className='featured-name'>{item.productName}</Box>
+                        <Box className="featured-name">
+                          {product.productName}
+                        </Box>
 
-                        <Box className='featured-rating'>
+                        <Box className="featured-rating">
                           <Rating
-                            value={item.productRating || 0}
+                            value={product.productRating || 0}
                             precision={0.5}
                             readOnly
-                            size='small'
-                            icon={<StarIcon fontSize='inherit' />}
-                            emptyIcon={<StarIcon fontSize='inherit' />}
+                            size="small"
+                            icon={
+                              <StarIcon fontSize="inherit" />
+                            }
+                            emptyIcon={
+                              <StarIcon fontSize="inherit" />
+                            }
                           />
 
-                          <span>{item.productRating || 0}</span>
+                          <span>
+                            {product.productRating || 0}
+                          </span>
                         </Box>
 
-                        <Box className='featured-price'>
-                          ${item.productPrice}
+                        <Box className="featured-price">
+                          ${product.productPrice}
                         </Box>
                       </Box>
                     </Link>
                   );
                 })
               ) : (
-                <Box className='no-data'>
+                <Box className="no-data">
                   Featured styles are not available!
                 </Box>
               )}
             </Box>
 
             <button
-              className='featured-arrow featured-arrow-right'
-              aria-label='Next'
+              className="featured-arrow featured-arrow-right"
+              aria-label="Next"
             >
               <ArrowForwardIosIcon />
             </button>
