@@ -44,7 +44,7 @@
   margin-left: auto;
 }
 
-.links .hover-line {
+.hover-line {
   display: flex;
   align-items: center;
 }
@@ -80,7 +80,9 @@
 }
 
 .links .basket {
-  margin-left: 230px;
+  margin-left: 0;
+  display: flex;
+  align-items: center;
 }
 
 .login-button {
@@ -98,11 +100,6 @@
   cursor: pointer;
 }
 
-.login-button:hover {
-  background: #8b6727;
-  color: #fff;
-  box-shadow: none;
-}
 
 .user-avatar {
   width: 38px;
@@ -113,9 +110,6 @@
   display: block;
 }
 
-.MuiMenu-paper {
-  border-radius: 0 !important;
-}
 
 .home-navbar + .home-hero {
   margin-top: 0;
@@ -558,11 +552,11 @@
   }
 
   .links {
-    gap: 9px;
+    gap: 20px;
   }
 
   .links a {
-    font-size: 7px;
+    font-size: 15px;
     letter-spacing: 0.8px;
   }
 

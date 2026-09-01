@@ -44,69 +44,47 @@ export default function OtherNavbar({
   const { authMember } = useGlobals();
 
   return (
-    <header className="other-navbar">
-      <Container className="navbar-container">
+    <header className='other-navbar'>
+      <Container className='navbar-container'>
         <Stack
-          className="menu"
-          direction="row"
-          alignItems="center"
-          justifyContent="space-between"
+          className='menu'
+          direction='row'
+          alignItems='center'
+          justifyContent='space-between'
         >
           <Box>
-            <NavLink to="/">
+            <NavLink to='/'>
               <img
-                className="brand-logo"
-                src="/icons/zayn-logo.png"
-                alt="ZAYN"
+                className='brand-logo'
+                src='/icons/zayn-logo.png'
+                alt='ZAYN'
               />
             </NavLink>
           </Box>
-
-          <Stack
-            className="links"
-            direction="row"
-            alignItems="center"
-          >
-            <Box className="hover-line">
-              <NavLink exact to="/">
+        </Stack>
+        <Stack className='links' direction='row' alignItems='center'>
+          <Stack className='center-links' direction='row' alignItems='center'>
+            <Box className='hover-line'>
+              <NavLink exact to='/'>
                 HOME
               </NavLink>
             </Box>
 
-            <Box className="hover-line">
-              <NavLink to="/products">
-                PRODUCTS
-              </NavLink>
+            <Box className='hover-line'>
+              <NavLink to='/products'>PRODUCTS</NavLink>
             </Box>
 
+            <Box className='hover-line'>
+              <NavLink to='/wishlist'>WISHLIST</NavLink>
+            </Box>
+          </Stack>
+
+          <Stack className='right-links' direction='row' alignItems='center'>
             {authMember && (
-              <Box className="hover-line">
-                <NavLink to="/orders">
-                  ORDERS
-                </NavLink>
+              <Box className='hover-line'>
+                <NavLink to='/orders'>ORDERS</NavLink>
               </Box>
             )}
-
-            {authMember && (
-              <Box className="hover-line">
-                <NavLink to="/member-page">
-                  MY PAGE
-                </NavLink>
-              </Box>
-            )}
-
-            <Box className="hover-line">
-              <NavLink to="/wishlist">
-                WISHLIST
-              </NavLink>
-            </Box>
-
-            <Box className="hover-line">
-              <NavLink to="/help">
-                HELP
-              </NavLink>
-            </Box>
-
             <Basket
               cartItems={cartItems}
               onAdd={onAdd}
@@ -115,38 +93,42 @@ export default function OtherNavbar({
               onDeleteAll={onDeleteAll}
             />
 
+            {authMember && (
+              <Box className='hover-line'>
+                <NavLink to='/member-page'>MY PAGE</NavLink>
+              </Box>
+            )}
             {!authMember ? (
               <Button
-                className="login-button"
+                className='login-button'
                 onClick={() => setLoginOpen(true)}
               >
                 LOGIN
               </Button>
             ) : (
               <img
-                className="user-avatar"
+                className='user-avatar'
                 src={
                   authMember.memberImage
                     ? `${serverApi}/${authMember.memberImage}`
                     : "/icons/default-user.svg"
                 }
-                aria-haspopup="true"
+                aria-haspopup='true'
                 onClick={handleLogoutClick}
-                alt="User"
+                alt='User'
               />
             )}
 
             <Menu
               anchorEl={anchorEl}
-              id="account-menu"
+              id='account-menu'
               open={Boolean(anchorEl)}
               onClose={handleCloseLogout}
               PaperProps={{
                 elevation: 0,
                 sx: {
                   overflow: "visible",
-                  filter:
-                    "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
+                  filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
                   mt: 1.5,
                   "&:before": {
                     content: '""',
@@ -173,7 +155,7 @@ export default function OtherNavbar({
             >
               <MenuItem onClick={handleLogoutRequest}>
                 <ListItemIcon>
-                  <Logout fontSize="small" />
+                  <Logout fontSize='small' />
                 </ListItemIcon>
                 Logout
               </MenuItem>

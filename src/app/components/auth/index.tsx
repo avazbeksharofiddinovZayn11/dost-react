@@ -1,7 +1,14 @@
 import React, { useState } from "react";
-import { makeStyles } from "@material-ui/core/styles";
-import { Backdrop, Fab, Fade, Modal, Stack, TextField } from "@mui/material";
-import styled from "styled-components";
+import {
+  Backdrop,
+  Box,
+  Button,
+  Fade,
+  Modal,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
 import LoginIcon from "@mui/icons-material/Login";
 import { T } from "../../../libs/types/common";
 import { Messages } from "../../../libs/config";
@@ -13,29 +20,6 @@ import MemberService from "../../services/MemberService";
 import { sweetErrorHandling } from "../../../libs/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
 
-const useStyles = makeStyles((theme) => ({
-  modal: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  paper: {
-    backgroundColor: theme.palette.background.paper,
-    border: "2px solid #000",
-    boxShadow: theme.shadows[5],
-    padding: theme.spacing(2, 2, 2),
-  },
-}));
-
-const ModalImg = styled.img`
-  width: 62%;
-  height: 100%;
-  border-radius: 10px;
-  background: #000;
-  margin-top: 9px;
-  margin-left: 10px;
-`;
-
 interface AuthenticationModalProps {
   signupOpen: boolean;
   loginOpen: boolean;
@@ -43,19 +27,72 @@ interface AuthenticationModalProps {
   handleLoginClose: () => void;
 }
 
+const inputSx = {
+  width: "100%",
+  "& .MuiOutlinedInput-root": {
+    backgroundColor: "#f7f5f0",
+    "& fieldset": {
+      borderColor: "#cfcac2",
+    },
+    "&:hover fieldset": {
+      borderColor: "#3b2929",
+    },
+    "&.Mui-focused fieldset": {
+      borderColor: "#3b2929",
+    },
+  },
+  "& .MuiInputLabel-root": {
+    color: "#8a8178",
+  },
+  "& .MuiInputLabel-root.Mui-focused": {
+    color: "#3b2929",
+  },
+  "& input": {
+    color: "#2b2020",
+    backgroundColor: "#f7f5f0",
+  },
+  "& input:-webkit-autofill": {
+    WebkitBoxShadow: "0 0 0 100px #f7f5f0 inset",
+    WebkitTextFillColor: "#2b2020",
+    caretColor: "#2b2020",
+  },
+  "& input:-webkit-autofill:hover": {
+    WebkitBoxShadow: "0 0 0 100px #f7f5f0 inset",
+    WebkitTextFillColor: "#2b2020",
+  },
+  "& input:-webkit-autofill:focus": {
+    WebkitBoxShadow: "0 0 0 100px #f7f5f0 inset",
+    WebkitTextFillColor: "#2b2020",
+  },
+};
+
+const buttonSx = {
+  width: "125px",
+  height: "48px",
+  borderRadius: "3px",
+  backgroundColor: "#3b2929",
+  color: "#ffffff",
+  fontSize: "13px",
+  fontWeight: 600,
+  letterSpacing: "1.5px",
+  boxShadow: "none",
+  "&:hover": {
+    backgroundColor: "#241818",
+    boxShadow: "none",
+  },
+};
+
 export default function AuthenticationModal({
   signupOpen,
   loginOpen,
   handleSignupClose,
   handleLoginClose,
 }: AuthenticationModalProps) {
-  const classes = useStyles();
-
   const { setAuthMember } = useGlobals();
 
-  const [memberNick, setMemberNick] = useState<string>("");
-  const [memberPhone, setMemberPhone] = useState<string>("");
-  const [memberPassword, setMemberPassword] = useState<string>("");
+  const [memberNick, setMemberNick] = useState("");
+  const [memberPhone, setMemberPhone] = useState("");
+  const [memberPassword, setMemberPassword] = useState("");
 
   const resetForm = () => {
     setMemberNick("");
@@ -89,39 +126,35 @@ export default function AuthenticationModal({
     if (e.key !== "Enter") return;
 
     if (signupOpen) {
-      handleSignupRequest().then();
+      handleSignupRequest();
     }
 
     if (loginOpen) {
-      handleLoginRequest().then();
+      handleLoginRequest();
     }
   };
 
   const handleSignupRequest = async () => {
     try {
       const isFulfill =
-        memberNick !== "" &&
-        memberPhone !== "" &&
-        memberPassword !== "";
+        memberNick.trim() !== "" &&
+        memberPhone.trim() !== "" &&
+        memberPassword.trim() !== "";
 
       if (!isFulfill) {
         throw new Error(Messages.error3);
       }
 
       const signupInput: MemberInput = {
-        memberNick,
-        memberPhone,
+        memberNick: memberNick.trim(),
+        memberPhone: memberPhone.trim(),
         memberPassword,
       };
 
       const memberService = new MemberService();
-
-      const result = await memberService.signup(
-        signupInput
-      );
+      const result = await memberService.signup(signupInput);
 
       setAuthMember(result);
-
       resetForm();
       handleSignupClose();
     } catch (err) {
@@ -133,26 +166,22 @@ export default function AuthenticationModal({
   const handleLoginRequest = async () => {
     try {
       const isFulfill =
-        memberNick !== "" &&
-        memberPassword !== "";
+        memberNick.trim() !== "" &&
+        memberPassword.trim() !== "";
 
       if (!isFulfill) {
         throw new Error(Messages.error3);
       }
 
       const loginInput: LoginInput = {
-        memberNick,
+        memberNick: memberNick.trim(),
         memberPassword,
       };
 
       const memberService = new MemberService();
-
-      const result = await memberService.login(
-        loginInput
-      );
+      const result = await memberService.login(loginInput);
 
       setAuthMember(result);
-
       resetForm();
       handleLoginClose();
     } catch (err) {
@@ -162,155 +191,230 @@ export default function AuthenticationModal({
   };
 
   return (
-    <div>
+    <>
       <Modal
-        aria-labelledby="signup-modal-title"
-        aria-describedby="signup-modal-description"
-        className={classes.modal}
         open={signupOpen}
         onClose={handleSignupCloseModal}
         closeAfterTransition
-        BackdropComponent={Backdrop}
-        BackdropProps={{
-          timeout: 500,
+        slots={{
+          backdrop: Backdrop,
+        }}
+        slotProps={{
+          backdrop: {
+            timeout: 500,
+          },
+        }}
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          px: 2,
         }}
       >
         <Fade in={signupOpen}>
-          <Stack
-            className={classes.paper}
-            direction="row"
+          <Box
             sx={{
               width: "800px",
+              maxWidth: "100%",
+              backgroundColor: "#ffffff",
+              border: "1px solid #cfcac2",
+              outline: "none",
+              boxShadow: "0 20px 60px rgba(0,0,0,0.18)",
             }}
           >
-            <ModalImg
-              src="/img/auth.webp"
-              alt="ZAYN authentication"
-            />
-
             <Stack
+              direction="row"
               sx={{
-                marginLeft: "69px",
-                alignItems: "center",
+                minHeight: "470px",
               }}
             >
-              <h2>CREATE ACCOUNT</h2>
-
-              <TextField
+              <Box
                 sx={{
-                  marginTop: "7px",
+                  width: "50%",
+                  minHeight: "470px",
+                  backgroundImage: "url('/img/auth.webp')",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  backgroundColor: "#dedad2",
                 }}
-                label="USERNAME"
-                variant="outlined"
-                value={memberNick}
-                onChange={handleUsername}
               />
 
-              <TextField
+              <Stack
                 sx={{
-                  my: "17px",
+                  width: "50%",
+                  px: 6,
+                  py: 5,
+                  justifyContent: "center",
                 }}
-                label="PHONE NUMBER"
-                variant="outlined"
-                value={memberPhone}
-                onChange={handlePhone}
-              />
-
-              <TextField
-                label="PASSWORD"
-                variant="outlined"
-                type="password"
-                value={memberPassword}
-                onChange={handlePassword}
-                onKeyDown={handlePasswordKeyDown}
-              />
-
-              <Fab
-                sx={{
-                  marginTop: "30px",
-                  width: "120px",
-                }}
-                variant="extended"
-                color="primary"
-                onClick={handleSignupRequest}
               >
-                <LoginIcon sx={{ mr: 1 }} />
-                SIGN UP
-              </Fab>
+                <Typography
+                  sx={{
+                    fontSize: "28px",
+                    fontWeight: 700,
+                    lineHeight: 1.15,
+                    letterSpacing: "1px",
+                    color: "#2b2020",
+                    mb: 4,
+                  }}
+                >
+                  CREATE
+                  <br />
+                  ACCOUNT
+                </Typography>
+
+                <TextField
+                  label="USERNAME"
+                  variant="outlined"
+                  value={memberNick}
+                  onChange={handleUsername}
+                  sx={inputSx}
+                />
+
+                <TextField
+                  label="PHONE NUMBER"
+                  variant="outlined"
+                  value={memberPhone}
+                  onChange={handlePhone}
+                  sx={{
+                    ...inputSx,
+                    my: 2,
+                  }}
+                />
+
+                <TextField
+                  label="PASSWORD"
+                  variant="outlined"
+                  type="password"
+                  value={memberPassword}
+                  onChange={handlePassword}
+                  onKeyDown={handlePasswordKeyDown}
+                  sx={inputSx}
+                />
+
+                <Button
+                  variant="contained"
+                  onClick={handleSignupRequest}
+                  startIcon={<LoginIcon />}
+                  sx={{
+                    ...buttonSx,
+                    mt: 3,
+                  }}
+                >
+                  SIGN UP
+                </Button>
+              </Stack>
             </Stack>
-          </Stack>
+          </Box>
         </Fade>
       </Modal>
 
       <Modal
-        aria-labelledby="login-modal-title"
-        aria-describedby="login-modal-description"
-        className={classes.modal}
         open={loginOpen}
         onClose={handleLoginCloseModal}
         closeAfterTransition
-        BackdropComponent={Backdrop}
-        BackdropProps={{
-          timeout: 500,
+        slots={{
+          backdrop: Backdrop,
+        }}
+        slotProps={{
+          backdrop: {
+            timeout: 500,
+          },
+        }}
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          px: 2,
         }}
       >
         <Fade in={loginOpen}>
-          <Stack
-            className={classes.paper}
-            direction="row"
+          <Box
             sx={{
-              width: "700px",
+              width: "800px",
+              maxWidth: "100%",
+              backgroundColor: "#ffffff",
+              border: "1px solid #cfcac2",
+              outline: "none",
+              boxShadow: "0 20px 60px rgba(0,0,0,0.18)",
             }}
           >
-            <ModalImg
-              src="/img/auth.webp"
-              alt="ZAYN authentication"
-            />
-
             <Stack
+              direction="row"
               sx={{
-                marginLeft: "65px",
-                marginTop: "25px",
-                alignItems: "center",
+                minHeight: "470px",
               }}
             >
-              <h2>WELCOME BACK</h2>
-
-              <TextField
-                label="USERNAME"
-                variant="outlined"
+              <Box
                 sx={{
-                  my: "10px",
+                  width: "50%",
+                  minHeight: "470px",
+                  backgroundImage: "url('/img/auth.webp')",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  backgroundColor: "#dedad2",
                 }}
-                value={memberNick}
-                onChange={handleUsername}
               />
 
-              <TextField
-                label="PASSWORD"
-                variant="outlined"
-                type="password"
-                value={memberPassword}
-                onChange={handlePassword}
-                onKeyDown={handlePasswordKeyDown}
-              />
-
-              <Fab
+              <Stack
                 sx={{
-                  marginTop: "27px",
-                  width: "120px",
+                  width: "50%",
+                  px: 6,
+                  py: 5,
+                  justifyContent: "center",
                 }}
-                variant="extended"
-                color="primary"
-                onClick={handleLoginRequest}
               >
-                <LoginIcon sx={{ mr: 1 }} />
-                LOGIN
-              </Fab>
+                <Typography
+                  sx={{
+                    fontSize: "28px",
+                    fontWeight: 700,
+                    lineHeight: 1.15,
+                    letterSpacing: "1px",
+                    color: "#2b2020",
+                    mb: 4,
+                  }}
+                >
+                  WELCOME
+                  <br />
+                  BACK
+                </Typography>
+
+                <TextField
+                  label="USERNAME"
+                  variant="outlined"
+                  value={memberNick}
+                  onChange={handleUsername}
+                  sx={{
+                    ...inputSx,
+                    mb: 2,
+                  }}
+                />
+
+                <TextField
+                  label="PASSWORD"
+                  variant="outlined"
+                  type="password"
+                  value={memberPassword}
+                  onChange={handlePassword}
+                  onKeyDown={handlePasswordKeyDown}
+                  sx={inputSx}
+                />
+
+                <Button
+                  variant="contained"
+                  onClick={handleLoginRequest}
+                  startIcon={<LoginIcon />}
+                  sx={{
+                    ...buttonSx,
+                    mt: 3,
+                  }}
+                >
+                  LOGIN
+                </Button>
+              </Stack>
             </Stack>
-          </Stack>
+          </Box>
         </Fade>
       </Modal>
-    </div>
+    </>
   );
 }

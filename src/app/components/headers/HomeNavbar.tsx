@@ -245,16 +245,6 @@ export default function HomeNavbar(props: HomeNavbarProps) {
             />
           </Stack>
         </Stack>
-
-        <div className="hero-bottom">
-          <Basket
-            cartItems={cartItems}
-            onAdd={onAdd}
-            onRemove={onRemove}
-            onDelete={onDelete}
-            onDeleteAll={onDeleteAll}
-          />
-        </div>
       </div>
     </>
   );
