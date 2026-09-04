@@ -61,9 +61,8 @@ export default function OtherNavbar({
               />
             </NavLink>
           </Box>
-        </Stack>
-        <Stack className='links' direction='row' alignItems='center'>
-          <Stack className='center-links' direction='row' alignItems='center'>
+
+          <Stack className='links' direction='row' alignItems='center'>
             <Box className='hover-line'>
               <NavLink exact to='/'>
                 HOME
@@ -74,17 +73,20 @@ export default function OtherNavbar({
               <NavLink to='/products'>PRODUCTS</NavLink>
             </Box>
 
-            <Box className='hover-line'>
-              <NavLink to='/wishlist'>WISHLIST</NavLink>
-            </Box>
-          </Stack>
-
-          <Stack className='right-links' direction='row' alignItems='center'>
             {authMember && (
               <Box className='hover-line'>
                 <NavLink to='/orders'>ORDERS</NavLink>
               </Box>
             )}
+
+            <Box className='hover-line'>
+              <NavLink to='/wishlist'>WISHLIST</NavLink>
+            </Box>
+
+            <Box className='hover-line'>
+              <NavLink to='/help'>HELP</NavLink>
+            </Box>
+
             <Basket
               cartItems={cartItems}
               onAdd={onAdd}

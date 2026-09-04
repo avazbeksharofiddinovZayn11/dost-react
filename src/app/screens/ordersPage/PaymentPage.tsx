@@ -2,8 +2,22 @@ import { Box, Button } from "@mui/material";
 import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { useState } from "react";
 
-export default function PaymentPage() {
+interface PaymentPageProps {
+  onNext: () => void;
+  onBack: () => void;
+}
+
+export default function PaymentPage({
+  onNext,
+  onBack,
+}: PaymentPageProps) {
+  const [cardNumber, setCardNumber] = useState("");
+  const [expiryDate, setExpiryDate] = useState("");
+  const [cvv, setCvv] = useState("");
+  const [cardholderName, setCardholderName] = useState("");
+
   return (
     <Box className="order-main-box">
       <div className="order-box-heading">
@@ -18,18 +32,12 @@ export default function PaymentPage() {
         </div>
 
         <div className="payment-card-info">
-          <strong>
-            DEBIT / CREDIT CARD
-          </strong>
+          <strong>DEBIT / CREDIT CARD</strong>
 
-          <span>
-            Secure card payment
-          </span>
+          <span>Secure card payment</span>
         </div>
 
-        <div className="payment-check">
-          ✓
-        </div>
+        <div className="payment-check">✓</div>
       </div>
 
       <div className="payment-form">
@@ -38,8 +46,11 @@ export default function PaymentPage() {
 
           <input
             type="text"
-            value="•••• •••• •••• 4090"
-            readOnly
+            value={cardNumber}
+            onChange={(e) =>
+              setCardNumber(e.target.value)
+            }
+            placeholder="Enter card number"
           />
         </div>
 
@@ -48,8 +59,11 @@ export default function PaymentPage() {
 
           <input
             type="text"
-            value="12 / 28"
-            readOnly
+            value={expiryDate}
+            onChange={(e) =>
+              setExpiryDate(e.target.value)
+            }
+            placeholder="MM / YY"
           />
         </div>
 
@@ -57,9 +71,12 @@ export default function PaymentPage() {
           <label>CVV</label>
 
           <input
-            type="text"
-            value="123"
-            readOnly
+            type="password"
+            value={cvv}
+            onChange={(e) =>
+              setCvv(e.target.value)
+            }
+            placeholder="Enter CVV"
           />
         </div>
 
@@ -68,8 +85,11 @@ export default function PaymentPage() {
 
           <input
             type="text"
-            value="USERNAME"
-            readOnly
+            value={cardholderName}
+            onChange={(e) =>
+              setCardholderName(e.target.value)
+            }
+            placeholder="Enter cardholder name"
           />
         </div>
       </div>
@@ -78,9 +98,7 @@ export default function PaymentPage() {
         <CreditCardOutlinedIcon />
 
         <div>
-          <strong>
-            SECURE PAYMENT
-          </strong>
+          <strong>SECURE PAYMENT</strong>
 
           <span>
             Your payment information is protected
@@ -90,14 +108,19 @@ export default function PaymentPage() {
       </div>
 
       <div className="order-page-button dual">
-        <Button className="order-back-button">
+        <Button
+          className="order-back-button"
+          onClick={onBack}
+        >
           <ArrowBackIcon />
           BACK
         </Button>
 
-        <Button className="order-next-button">
+        <Button
+          className="order-next-button"
+          onClick={onNext}
+        >
           REVIEW ORDER
-
           <ArrowForwardIcon />
         </Button>
       </div>

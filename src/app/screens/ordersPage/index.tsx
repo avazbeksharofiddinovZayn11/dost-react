@@ -1,4 +1,5 @@
 import { Box, Container, Stack } from "@mui/material";
+import { useState } from "react";
 import ShippingPage from "./ShippingPage";
 import PaymentPage from "./PaymentPage";
 import ReviewPage from "./ReviewPage";
@@ -6,6 +7,16 @@ import Confirmation from "./Confirmation";
 import "../../../css/order.css";
 
 export default function OrdersPage() {
+  const [activeStep, setActiveStep] = useState(1);
+
+  const handleNext = () => {
+    setActiveStep((prev) => Math.min(prev + 1, 4));
+  };
+
+  const handleBack = () => {
+    setActiveStep((prev) => Math.max(prev - 1, 1));
+  };
+
   return (
     <div className="order-page">
       <Container className="order-container">
@@ -15,13 +26,15 @@ export default function OrdersPage() {
 
             <h1>CHECKOUT</h1>
 
-            <p>
-              Complete your order step by step
-            </p>
+            <p>Complete your order step by step</p>
           </div>
 
           <div className="order-steps">
-            <div className="order-step active">
+            <div
+              className={`order-step ${
+                activeStep >= 1 ? "active" : ""
+              }`}
+            >
               <div className="order-step-number">
                 1
               </div>
@@ -29,7 +42,11 @@ export default function OrdersPage() {
               <span>SHIPPING</span>
             </div>
 
-            <div className="order-step">
+            <div
+              className={`order-step ${
+                activeStep >= 2 ? "active" : ""
+              }`}
+            >
               <div className="order-step-number">
                 2
               </div>
@@ -37,7 +54,11 @@ export default function OrdersPage() {
               <span>PAYMENT</span>
             </div>
 
-            <div className="order-step">
+            <div
+              className={`order-step ${
+                activeStep >= 3 ? "active" : ""
+              }`}
+            >
               <div className="order-step-number">
                 3
               </div>
@@ -45,7 +66,11 @@ export default function OrdersPage() {
               <span>REVIEW</span>
             </div>
 
-            <div className="order-step">
+            <div
+              className={`order-step ${
+                activeStep >= 4 ? "active" : ""
+              }`}
+            >
               <div className="order-step-number">
                 4
               </div>
@@ -54,13 +79,25 @@ export default function OrdersPage() {
             </div>
           </div>
 
-          <ShippingPage />
+          {activeStep === 1 && (
+            <ShippingPage onNext={handleNext} />
+          )}
 
-          <PaymentPage />
+          {activeStep === 2 && (
+            <PaymentPage
+              onNext={handleNext}
+              onBack={handleBack}
+            />
+          )}
 
-          <ReviewPage />
+          {activeStep === 3 && (
+            <ReviewPage
+              onNext={handleNext}
+              onBack={handleBack}
+            />
+          )}
 
-          <Confirmation />
+          {activeStep === 4 && <Confirmation />}
         </Stack>
 
         <Stack className="order-right">
@@ -85,9 +122,7 @@ export default function OrdersPage() {
                     Classic Jacket
                   </strong>
 
-                  <small>
-                    1 × $120
-                  </small>
+                  <small>1 × $120</small>
                 </div>
 
                 <b>$120</b>
@@ -106,9 +141,7 @@ export default function OrdersPage() {
                     Modern T-Shirt
                   </strong>
 
-                  <small>
-                    1 × $45
-                  </small>
+                  <small>1 × $45</small>
                 </div>
 
                 <b>$45</b>
@@ -155,9 +188,7 @@ export default function OrdersPage() {
               <span>SHIPPING ADDRESS</span>
 
               <strong>
-                123 Main Street,
-                <br />
-                Busan, South Korea
+                Your delivery address
               </strong>
             </div>
 
@@ -168,9 +199,7 @@ export default function OrdersPage() {
                 STANDARD DELIVERY
               </strong>
 
-              <small>
-                3–5 DAYS
-              </small>
+              <small>3–5 DAYS</small>
             </div>
           </Box>
         </Stack>
@@ -178,5 +207,3 @@ export default function OrdersPage() {
     </div>
   );
 }
-
-

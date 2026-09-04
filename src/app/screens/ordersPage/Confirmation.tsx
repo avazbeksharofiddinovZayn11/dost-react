@@ -1,17 +1,29 @@
 import { Box, Button } from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import { useSelector } from "react-redux";
+import { createSelector } from "reselect";
+import { retrieveConfirmation } from "./selector";
+
+const confirmationRetriever = createSelector(
+  retrieveConfirmation,
+  (Confirmation) => ({ Confirmation }),
+);
 
 export default function Confirmation() {
+  const { Confirmation } = useSelector(
+    confirmationRetriever,
+  );
+
+  const order = Confirmation[0];
+
   return (
     <Box className="confirmation-card">
       <div className="confirmation-icon">
         <CheckIcon />
       </div>
 
-      <span>
-        ORDER CONFIRMATION
-      </span>
+      <span>ORDER CONFIRMATION</span>
 
       <h2>THANK YOU!</h2>
 
@@ -24,7 +36,7 @@ export default function Confirmation() {
           <span>ORDER ID</span>
 
           <strong>
-            #ZAYN-260831-001
+            {order?._id || "ORDER ID"}
           </strong>
         </div>
 
@@ -32,7 +44,9 @@ export default function Confirmation() {
           <span>DELIVERY DATE</span>
 
           <strong>
-            SEP 03–05, 2026
+            {order
+              ? "SEP 03–05, 2026"
+              : "DELIVERY DATE"}
           </strong>
         </div>
 
@@ -40,7 +54,9 @@ export default function Confirmation() {
           <span>PAYMENT METHOD</span>
 
           <strong>
-            •••• 4090
+            {order
+              ? "DEBIT / CREDIT CARD"
+              : "PAYMENT METHOD"}
           </strong>
         </div>
 
@@ -48,7 +64,7 @@ export default function Confirmation() {
           <span>TOTAL</span>
 
           <strong>
-            $170.00
+            ${order?.orderTotal?.toFixed(2) || "0.00"}
           </strong>
         </div>
       </div>
@@ -57,9 +73,7 @@ export default function Confirmation() {
         <LocalShippingOutlinedIcon />
 
         <div>
-          <strong>
-            STANDARD DELIVERY
-          </strong>
+          <strong>STANDARD DELIVERY</strong>
 
           <span>
             Your order will be delivered to your
@@ -69,14 +83,10 @@ export default function Confirmation() {
       </div>
 
       <div className="confirmation-address">
-        <span>
-          SHIPPING ADDRESS
-        </span>
+        <span>SHIPPING ADDRESS</span>
 
         <strong>
-          123 Main Street,
-          <br />
-          Busan, South Korea
+          Your shipping address
         </strong>
       </div>
 
