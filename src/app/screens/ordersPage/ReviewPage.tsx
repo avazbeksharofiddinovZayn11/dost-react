@@ -4,49 +4,28 @@ import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { useSelector } from "react-redux";
-import { createSelector } from "reselect";
-import { retrieveReviewPage } from "./selector";
-import { Product } from "../../../libs/types/product";
-import {
-  Order,
-  OrderItem,
-} from "../../../libs/types/order";
-import { serverApi } from "../../../libs/config";
-
-const reviewPageRetriever = createSelector(
-  retrieveReviewPage,
-  (ReviewPage) => ({ ReviewPage }),
-);
+import { CartItem } from "../../../libs/types/search";
 
 interface ReviewPageProps {
   onNext: () => void;
   onBack: () => void;
+  cartItems: CartItem[];
 }
 
 export default function ReviewPage({
   onNext,
   onBack,
+  cartItems,
 }: ReviewPageProps) {
-  const { ReviewPage } = useSelector(
-    reviewPageRetriever,
+  const subtotal = cartItems.reduce(
+    (total, item) =>
+      total + item.price * item.quantity,
+    0,
   );
 
-  const orders = ReviewPage;
+  const delivery = subtotal < 100 ? 5 : 0;
 
-  const order = orders[0];
-
-  const productPrice = order
-    ? order.orderTotal - order.orderDelivery
-    : 0;
-
-  const delivery = order
-    ? order.orderDelivery
-    : 0;
-
-  const total = order
-    ? order.orderTotal
-    : 0;
+  const total = subtotal + delivery;
 
   return (
     <Box className="order-main-box">
@@ -57,49 +36,35 @@ export default function ReviewPage({
       </div>
 
       <div className="review-products">
-        {order?.orderItems?.map(
-          (item: OrderItem) => {
-            const product = order.productData.find(
-              (element: Product) =>
-                element._id === item.productId,
-            );
+        {cartItems.map((item) => (
+          <div
+            className="review-product"
+            key={item.productId}
+          >
+            <img
+              src={item.image}
+              alt={item.name}
+            />
 
-            if (!product) return null;
+            <div className="review-product-info">
+              <span>{item.category}</span>
 
-            return (
-              <div
-                className="review-product"
-                key={item._id}
-              >
-                <img
-                  src={`${serverApi}/${product.productImages[0]}`}
-                  alt={product.productName}
-                />
+              <strong>{item.name}</strong>
 
-                <div className="review-product-info">
-                  <span>PRODUCT</span>
+              <p>
+                Quantity: {item.quantity}
+              </p>
+            </div>
 
-                  <strong>
-                    {product.productName}
-                  </strong>
-
-                  <p>
-                    Quantity:{" "}
-                    {item.itemQuantity}
-                  </p>
-                </div>
-
-                <strong>
-                  $
-                  {(
-                    item.itemPrice *
-                    item.itemQuantity
-                  ).toFixed(2)}
-                </strong>
-              </div>
-            );
-          },
-        )}
+            <strong>
+              $
+              {(
+                item.price *
+                item.quantity
+              ).toFixed(2)}
+            </strong>
+          </div>
+        ))}
       </div>
 
       <div className="review-details">
@@ -107,9 +72,7 @@ export default function ReviewPage({
           <LocationOnOutlinedIcon />
 
           <div>
-            <span>
-              SHIPPING ADDRESS
-            </span>
+            <span>SHIPPING ADDRESS</span>
 
             <strong>
               Your shipping address
@@ -121,12 +84,10 @@ export default function ReviewPage({
           <CreditCardOutlinedIcon />
 
           <div>
-            <span>
-              PAYMENT METHOD
-            </span>
+            <span>PAYMENT METHOD</span>
 
             <strong>
-              DEBIT / CREDIT CARD
+              Debit / Credit Card
             </strong>
           </div>
         </div>

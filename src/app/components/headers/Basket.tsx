@@ -48,8 +48,13 @@ export default function Basket(props: BasketProps) {
   };
 
   const handleCheckout = () => {
+    if (cartItems.length === 0) return;
+
     handleClose();
-    history.push("/orders");
+
+    history.push("/orders", {
+      cartItems,
+    });
   };
 
   const subtotal = cartItems.reduce(

@@ -1,21 +1,45 @@
 import { Box, Container, Stack } from "@mui/material";
+import { useLocation } from "react-router-dom";
 import { useState } from "react";
 import ShippingPage from "./ShippingPage";
 import PaymentPage from "./PaymentPage";
 import ReviewPage from "./ReviewPage";
 import Confirmation from "./Confirmation";
 import "../../../css/order.css";
+import { CartItem } from "../../../libs/types/search";
+
+interface OrdersLocationState {
+  cartItems?: CartItem[];
+}
 
 export default function OrdersPage() {
+  const location = useLocation<OrdersLocationState>();
+
+  const cartItems = location.state?.cartItems || [];
+
   const [activeStep, setActiveStep] = useState(1);
 
   const handleNext = () => {
-    setActiveStep((prev) => Math.min(prev + 1, 4));
+    setActiveStep((prev) =>
+      Math.min(prev + 1, 4),
+    );
   };
 
   const handleBack = () => {
-    setActiveStep((prev) => Math.max(prev - 1, 1));
+    setActiveStep((prev) =>
+      Math.max(prev - 1, 1),
+    );
   };
+
+  const subtotal = cartItems.reduce(
+    (total: number, item: CartItem) =>
+      total + item.price * item.quantity,
+    0,
+  );
+
+  const delivery = subtotal < 100 ? 5 : 0;
+
+  const total = subtotal + delivery;
 
   return (
     <div className="order-page">
@@ -26,13 +50,17 @@ export default function OrdersPage() {
 
             <h1>CHECKOUT</h1>
 
-            <p>Complete your order step by step</p>
+            <p>
+              Complete your order step by step
+            </p>
           </div>
 
           <div className="order-steps">
             <div
               className={`order-step ${
-                activeStep >= 1 ? "active" : ""
+                activeStep >= 1
+                  ? "active"
+                  : ""
               }`}
             >
               <div className="order-step-number">
@@ -44,7 +72,9 @@ export default function OrdersPage() {
 
             <div
               className={`order-step ${
-                activeStep >= 2 ? "active" : ""
+                activeStep >= 2
+                  ? "active"
+                  : ""
               }`}
             >
               <div className="order-step-number">
@@ -56,7 +86,9 @@ export default function OrdersPage() {
 
             <div
               className={`order-step ${
-                activeStep >= 3 ? "active" : ""
+                activeStep >= 3
+                  ? "active"
+                  : ""
               }`}
             >
               <div className="order-step-number">
@@ -68,7 +100,9 @@ export default function OrdersPage() {
 
             <div
               className={`order-step ${
-                activeStep >= 4 ? "active" : ""
+                activeStep >= 4
+                  ? "active"
+                  : ""
               }`}
             >
               <div className="order-step-number">
@@ -80,7 +114,9 @@ export default function OrdersPage() {
           </div>
 
           {activeStep === 1 && (
-            <ShippingPage onNext={handleNext} />
+            <ShippingPage
+              onNext={handleNext}
+            />
           )}
 
           {activeStep === 2 && (
@@ -94,10 +130,13 @@ export default function OrdersPage() {
             <ReviewPage
               onNext={handleNext}
               onBack={handleBack}
+              cartItems={cartItems}
             />
           )}
 
-          {activeStep === 4 && <Confirmation />}
+          {activeStep === 4 && (
+            <Confirmation />
+          )}
         </Stack>
 
         <Stack className="order-right">
@@ -109,55 +148,64 @@ export default function OrdersPage() {
             </div>
 
             <div className="summary-products">
-              <div className="summary-product">
-                <img
-                  src="/img/jacket.jpeg"
-                  alt="Classic Jacket"
-                />
-
-                <div>
-                  <span>JACKETS</span>
-
-                  <strong>
-                    Classic Jacket
-                  </strong>
-
-                  <small>1 × $120</small>
+              {cartItems.length === 0 ? (
+                <div className="summary-empty">
+                  YOUR BAG IS EMPTY
                 </div>
+              ) : (
+                cartItems.map(
+                  (item: CartItem) => (
+                    <div
+                      className="summary-product"
+                      key={item.productId}
+                    >
+                      <img
+                        src={`${item.image.startsWith("http") ? item.image : `${item.image}`}`}
+                        alt={item.name}
+                      />
 
-                <b>$120</b>
-              </div>
+                      <div>
+                        <span>
+                          {item.category}
+                        </span>
 
-              <div className="summary-product">
-                <img
-                  src="/img/t-shirt.jpeg"
-                  alt="Modern T-Shirt"
-                />
+                        <strong>
+                          {item.name}
+                        </strong>
 
-                <div>
-                  <span>T-SHIRTS</span>
+                        <small>
+                          {item.quantity} × $
+                          {item.price}
+                        </small>
+                      </div>
 
-                  <strong>
-                    Modern T-Shirt
-                  </strong>
-
-                  <small>1 × $45</small>
-                </div>
-
-                <b>$45</b>
-              </div>
+                      <b>
+                        $
+                        {(
+                          item.price *
+                          item.quantity
+                        ).toFixed(2)}
+                      </b>
+                    </div>
+                  ),
+                )
+              )}
             </div>
 
             <div className="order-summary-row">
               <span>SUBTOTAL</span>
 
-              <strong>$165.00</strong>
+              <strong>
+                ${subtotal.toFixed(2)}
+              </strong>
             </div>
 
             <div className="order-summary-row">
               <span>DELIVERY</span>
 
-              <strong>$5.00</strong>
+              <strong>
+                ${delivery.toFixed(2)}
+              </strong>
             </div>
 
             <div className="order-summary-row">
@@ -173,7 +221,9 @@ export default function OrdersPage() {
             <div className="order-summary-total">
               <span>TOTAL</span>
 
-              <strong>$170.00</strong>
+              <strong>
+                ${total.toFixed(2)}
+              </strong>
             </div>
           </Box>
 
@@ -181,11 +231,15 @@ export default function OrdersPage() {
             <div className="order-box-heading">
               <span>DELIVERY</span>
 
-              <h2>DELIVERY DETAILS</h2>
+              <h2>
+                DELIVERY DETAILS
+              </h2>
             </div>
 
             <div className="order-side-info">
-              <span>SHIPPING ADDRESS</span>
+              <span>
+                SHIPPING ADDRESS
+              </span>
 
               <strong>
                 Your delivery address
@@ -193,13 +247,17 @@ export default function OrdersPage() {
             </div>
 
             <div className="order-side-info">
-              <span>DELIVERY METHOD</span>
+              <span>
+                DELIVERY METHOD
+              </span>
 
               <strong>
                 STANDARD DELIVERY
               </strong>
 
-              <small>3–5 DAYS</small>
+              <small>
+                3–5 DAYS
+              </small>
             </div>
           </Box>
         </Stack>
