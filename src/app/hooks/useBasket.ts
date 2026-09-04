@@ -1,13 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CartItem } from "../../libs/types/search";
 
 export default function useBasket() {
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+    try {
+      const savedCart = localStorage.getItem("zayn-cart");
+
+      return savedCart
+        ? JSON.parse(savedCart)
+        : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(
+      "zayn-cart",
+      JSON.stringify(cartItems),
+    );
+  }, [cartItems]);
 
   const onAdd = (item: CartItem) => {
     setCartItems((prev) => {
       const exist = prev.find(
-        (cartItem) => cartItem.productId === item.productId,
+        (cartItem) =>
+          cartItem.productId === item.productId,
       );
 
       if (exist) {
@@ -15,7 +33,8 @@ export default function useBasket() {
           cartItem.productId === item.productId
             ? {
                 ...cartItem,
-                quantity: cartItem.quantity + item.quantity,
+                quantity:
+                  cartItem.quantity + item.quantity,
               }
             : cartItem,
         );
@@ -32,18 +51,22 @@ export default function useBasket() {
           cartItem.productId === item.productId
             ? {
                 ...cartItem,
-                quantity: cartItem.quantity - 1,
+                quantity:
+                  cartItem.quantity - 1,
               }
             : cartItem,
         )
-        .filter((cartItem) => cartItem.quantity > 0),
+        .filter(
+          (cartItem) => cartItem.quantity > 0,
+        ),
     );
   };
 
   const onDelete = (item: CartItem) => {
     setCartItems((prev) =>
       prev.filter(
-        (cartItem) => cartItem.productId !== item.productId,
+        (cartItem) =>
+          cartItem.productId !== item.productId,
       ),
     );
   };

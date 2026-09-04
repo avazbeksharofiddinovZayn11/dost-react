@@ -7,19 +7,14 @@ interface ProductsPageProps {
   onAdd: (item: CartItem) => void;
 }
 
-export default function ProductsPage({
-  onAdd,
-}: ProductsPageProps) {
+export default function ProductsPage({ onAdd }: ProductsPageProps) {
   const products = useRouteMatch();
 
   return (
-    <div className="products-page">
+    <div className='products-page'>
       <Switch>
-        <Route
-          exact
-          path={`${products.path}/:productId`}
-        >
-          <ChosenProduct />
+        <Route exact path={`${products.path}/:productId`}>
+          <ChosenProduct onAdd={onAdd} />
         </Route>
 
         <Route exact path={products.path}>

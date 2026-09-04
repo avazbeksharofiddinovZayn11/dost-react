@@ -37,7 +37,12 @@ export default function OrdersPage() {
     0,
   );
 
-  const delivery = subtotal < 100 ? 5 : 0;
+  const delivery =
+    cartItems.length === 0
+      ? 0
+      : subtotal > 200
+        ? 0
+        : 5;
 
   const total = subtotal + delivery;
 
@@ -160,7 +165,7 @@ export default function OrdersPage() {
                       key={item.productId}
                     >
                       <img
-                        src={`${item.image.startsWith("http") ? item.image : `${item.image}`}`}
+                        src={`${item.image.startsWith("http") ? item.image : item.image}`}
                         alt={item.name}
                       />
 
@@ -204,7 +209,9 @@ export default function OrdersPage() {
               <span>DELIVERY</span>
 
               <strong>
-                ${delivery.toFixed(2)}
+                {delivery === 0
+                  ? "FREE"
+                  : `$${delivery.toFixed(2)}`}
               </strong>
             </div>
 
@@ -224,6 +231,12 @@ export default function OrdersPage() {
               <strong>
                 ${total.toFixed(2)}
               </strong>
+            </div>
+
+            <div className="order-delivery-message">
+              {delivery === 0
+                ? "FREE DELIVERY APPLIED"
+                : "FREE DELIVERY ON ORDERS OVER $200"}
             </div>
           </Box>
 

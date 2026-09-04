@@ -1,29 +1,13 @@
 import { Box, Button } from "@mui/material";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { useDispatch, useSelector } from "react-redux";
-import { Dispatch } from "@reduxjs/toolkit";
 import { useState } from "react";
-import { retrieveShippingPage } from "./selector";
-import { setShippingPage } from "./slice";
-import { Order } from "../../../libs/types/order";
-
-const actionDispatch = (dispatch: Dispatch) => ({
-  setShippingPage: (data: Order[]) =>
-    dispatch(setShippingPage(data)),
-});
 
 export default function ShippingPage({
   onNext,
 }: {
   onNext: () => void;
 }) {
-  const { setShippingPage } = actionDispatch(useDispatch());
-
-  const ShippingPage = useSelector(
-    retrieveShippingPage,
-  );
-
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
@@ -31,7 +15,6 @@ export default function ShippingPage({
   const [postalCode, setPostalCode] = useState("");
 
   const handleNext = () => {
-    setShippingPage(ShippingPage);
     onNext();
   };
 

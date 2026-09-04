@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 
 import FavoriteService from "../services/FavoriteService";
 import { Product } from "../../libs/types/product";
+import { CartItem } from "../../libs/types/search";
 import { serverApi } from "../../libs/config";
 
 interface FavoriteItem {
@@ -14,7 +15,13 @@ interface FavoriteItem {
   productId: Product;
 }
 
-export default function FavoritesPage() {
+interface FavoritesPageProps {
+  onAdd: (item: CartItem) => void;
+}
+
+export default function FavoritesPage({
+  onAdd,
+}: FavoritesPageProps) {
   const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -32,21 +39,50 @@ export default function FavoritesPage() {
     }
   };
 
-  const removeFavorite = async (productId: string) => {
+  const removeFavorite = async (
+    productId: string,
+  ) => {
     try {
       const favoriteService = new FavoriteService();
 
-      await favoriteService.removeFavorite(productId);
+      await favoriteService.removeFavorite(
+        productId,
+      );
 
       setFavorites((current) =>
         current.filter(
           (favorite) =>
-            favorite.productId._id !== productId
-        )
+            favorite.productId._id !== productId,
+        ),
       );
     } catch (err) {
-      console.log("REMOVE FAVORITE ERROR:", err);
+      console.log(
+        "REMOVE FAVORITE ERROR:",
+        err,
+      );
     }
+  };
+
+  const handleAddToCart = (
+    product: Product,
+  ) => {
+    const image =
+      product.productImages &&
+      product.productImages.length > 0
+        ? product.productImages[0]
+        : "";
+
+    const cartItem: CartItem = {
+      _id: product._id,
+      productId: product._id,
+      name: product.productName,
+      price: product.productPrice,
+      quantity: 1,
+      image,
+      category: product.productCollection,
+    };
+
+    onAdd(cartItem);
   };
 
   useEffect(() => {
@@ -73,7 +109,9 @@ export default function FavoritesPage() {
 
           <h1>WISHLIST</h1>
 
-          <p>{favorites.length} products likes</p>
+          <p>
+            {favorites.length} products likes
+          </p>
         </Box>
 
         {favorites.length !== 0 ? (
@@ -119,8 +157,14 @@ export default function FavoritesPage() {
                     </strong>
 
                     <Box className="wishlist-actions">
-                      <button type="button">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleAddToCart(product)
+                        }
+                      >
                         <ShoppingBagOutlinedIcon />
+
                         ADD TO CART
                       </button>
 
@@ -129,7 +173,7 @@ export default function FavoritesPage() {
                         aria-label="Remove"
                         onClick={() =>
                           removeFavorite(
-                            product._id
+                            product._id,
                           )
                         }
                       >

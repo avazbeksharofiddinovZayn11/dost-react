@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  Badge,
-  Box,
-  IconButton,
-  Menu,
-  Stack,
-} from "@mui/material";
+import { Badge, Box, IconButton, Popover } from "@mui/material";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import CloseIcon from "@mui/icons-material/Close";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
@@ -21,25 +15,18 @@ interface BasketProps {
   onDeleteAll: () => void;
 }
 
-export default function Basket(props: BasketProps) {
-  const {
-    cartItems,
-    onAdd,
-    onRemove,
-    onDelete,
-    onDeleteAll,
-  } = props;
-
+export default function Basket({
+  cartItems,
+  onAdd,
+  onRemove,
+  onDelete,
+  onDeleteAll,
+}: BasketProps) {
   const history = useHistory();
 
-  const [anchorEl, setAnchorEl] =
-    React.useState<null | HTMLElement>(null);
+  const [anchorEl, setAnchorEl] = React.useState<HTMLElement | null>(null);
 
-  const open = Boolean(anchorEl);
-
-  const handleClick = (
-    event: React.MouseEvent<HTMLButtonElement>,
-  ) => {
+  const handleOpen = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
 
@@ -48,7 +35,9 @@ export default function Basket(props: BasketProps) {
   };
 
   const handleCheckout = () => {
-    if (cartItems.length === 0) return;
+    if (cartItems.length === 0) {
+      return;
+    }
 
     handleClose();
 
@@ -58,44 +47,37 @@ export default function Basket(props: BasketProps) {
   };
 
   const subtotal = cartItems.reduce(
-    (total: number, item: CartItem) =>
-      total + item.price * item.quantity,
+    (acc, item) => acc + item.price * item.quantity,
     0,
   );
 
-  const shipping = subtotal < 100 ? 5 : 0;
+  const delivery = cartItems.length === 0 ? 0 : subtotal > 200 ? 0 : 5;
 
-  const total = subtotal + shipping;
+  const total = subtotal + delivery;
 
-  const itemCount = cartItems.reduce(
-    (total: number, item: CartItem) =>
-      total + item.quantity,
-    0,
-  );
+  const itemCount = cartItems.length;
 
   return (
-    <Box className="basket">
-      <IconButton
-        className="basket-trigger"
-        onClick={handleClick}
-        aria-label="Shopping bag"
-      >
+    <>
+      <div className='basket'>
         <Badge
+          className='basket-badge'
           badgeContent={itemCount}
-          className="basket-badge"
+          invisible={itemCount === 0}
         >
-          <ShoppingBagOutlinedIcon />
+          <IconButton className='basket-trigger' onClick={handleOpen}>
+            <ShoppingBagOutlinedIcon />
+          </IconButton>
         </Badge>
-      </IconButton>
+      </div>
 
-      <Menu
+      <Popover
+        className='basket-menu'
+        open={anchorEl !== null}
         anchorEl={anchorEl}
-        open={open}
         onClose={handleClose}
-        className="basket-menu"
-        MenuListProps={{
-          disablePadding: true,
-        }}
+        keepMounted={false}
+        disableRestoreFocus
         anchorOrigin={{
           vertical: "bottom",
           horizontal: "right",
@@ -105,182 +87,149 @@ export default function Basket(props: BasketProps) {
           horizontal: "right",
         }}
       >
-        <Box className="basket-panel">
-          <Box className="basket-header">
-            <Box>
-              <span>YOUR BAG</span>
+        <div className='basket-panel'>
+          <div className='basket-header'>
+            <div>
+              <span>YOUR SELECTION</span>
               <h2>SHOPPING BAG</h2>
-            </Box>
+            </div>
 
             <button
-              type="button"
-              className="basket-close"
+              type='button'
+              className='basket-close'
               onClick={handleClose}
             >
               <CloseIcon />
             </button>
-          </Box>
+          </div>
 
-          <Box className="basket-line" />
+          <div className='basket-line' />
 
           {cartItems.length === 0 ? (
-            <Box className="basket-empty">
-              YOUR BAG IS EMPTY
-            </Box>
+            <div className='basket-products'>
+              <div className='basket-empty'>YOUR BAG IS EMPTY</div>
+            </div>
           ) : (
             <>
-              <Box className="basket-products">
-                {cartItems.map((item: CartItem) => {
-                  const imagePath =
-                    `${serverApi}/${item.image}`;
-
-                  return (
-                    <Box
-                      className="basket-product"
-                      key={item.productId}
-                    >
-                      <Box className="basket-product-image">
-                        <img
-                          src={imagePath}
-                          alt={item.name}
-                        />
-                      </Box>
-
-                      <Box className="basket-product-info">
-                        <span className="basket-category">
-                          {item.category}
-                        </span>
-
-                        <h3>{item.name}</h3>
-
-                        <span className="basket-product-price">
-                          ${item.price}.00
-                        </span>
-                      </Box>
-
-                      <Box className="basket-product-actions">
-                        <Box className="basket-quantity">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onRemove(item)
-                            }
-                          >
-                            −
-                          </button>
-
-                          <span>
-                            {item.quantity}
-                          </span>
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onAdd(item)
-                            }
-                          >
-                            +
-                          </button>
-                        </Box>
-
-                        <strong>
-                          $
-                          {item.price *
-                            item.quantity}
-                          .00
-                        </strong>
-                      </Box>
-
-                      <button
-                        type="button"
-                        className="basket-remove"
-                        onClick={() =>
-                          onDelete(item)
+              <div className='basket-products'>
+                {cartItems.map((item) => (
+                  <div className='basket-product' key={item.productId}>
+                    <div className='basket-product-image'>
+                      <img
+                        src={
+                          item.image.startsWith("http")
+                            ? item.image
+                            : `${serverApi}/${item.image}`
                         }
-                        aria-label="Remove product"
-                      >
-                        <DeleteOutlineIcon />
-                      </button>
-                    </Box>
-                  );
-                })}
-              </Box>
+                        alt={item.name}
+                      />
+                    </div>
 
-              <Box className="basket-summary">
-                <Box className="basket-subtotal">
-                  <Box>
+                    <div className='basket-product-info'>
+                      <span className='basket-category'>{item.category}</span>
+
+                      <h3>{item.name}</h3>
+
+                      <div className='basket-product-price'>
+                        ${item.price.toFixed(2)}
+                      </div>
+                    </div>
+
+                    <div className='basket-product-actions'>
+                      <div className='basket-quantity'>
+                        <button type='button' onClick={() => onRemove(item)}>
+                          −
+                        </button>
+
+                        <span>{item.quantity}</span>
+
+                        <button type='button' onClick={() => onAdd(item)}>
+                          +
+                        </button>
+                      </div>
+
+                      <strong>
+                        ${(item.price * item.quantity).toFixed(2)}
+                      </strong>
+                    </div>
+
+                    <button
+                      type='button'
+                      className='basket-remove'
+                      onClick={() => onDelete(item)}
+                    >
+                      <DeleteOutlineIcon />
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              <div className='basket-summary'>
+                <div className='basket-subtotal'>
+                  <div>
                     <span>SUBTOTAL</span>
 
                     <p>
-                      Taxes and shipping calculated
-                      at checkout
+                      {delivery === 0
+                        ? "Free delivery applied"
+                        : "Free delivery on orders over $200"}
                     </p>
-                  </Box>
+                  </div>
 
-                  <strong>
-                    ${subtotal}.00
-                  </strong>
-                </Box>
+                  <strong>${subtotal.toFixed(2)}</strong>
+                </div>
 
-                <Box className="basket-total">
+                <div className='basket-delivery-row'>
                   <span>DELIVERY</span>
 
                   <strong>
-                    ${shipping}.00
+                    {delivery === 0 ? "FREE" : `$${delivery.toFixed(2)}`}
                   </strong>
-                </Box>
+                </div>
 
-                <Box className="basket-total">
+                <div className='basket-total-row'>
                   <span>TOTAL</span>
 
-                  <strong>
-                    ${total}.00
-                  </strong>
-                </Box>
+                  <strong>${total.toFixed(2)}</strong>
+                </div>
 
-                <Stack
-                  direction="row"
-                  className="basket-buttons"
-                >
+                <div className='basket-buttons'>
                   <button
-                    type="button"
-                    className="basket-view-button"
-                    onClick={handleClose}
+                    type='button'
+                    className='basket-view-button'
+                    onClick={onDeleteAll}
                   >
-                    VIEW BAG
+                    CLEAR BAG
                   </button>
 
                   <button
-                    type="button"
-                    className="basket-checkout-button"
+                    type='button'
+                    className='basket-checkout-button'
                     onClick={handleCheckout}
                   >
                     CHECKOUT
                     <span>→</span>
                   </button>
-                </Stack>
+                </div>
+              </div>
 
-                <button
-                  type="button"
-                  className="basket-delete-all"
-                  onClick={onDeleteAll}
-                >
-                  CLEAR BAG
-                </button>
-              </Box>
-
-              <Box className="basket-shipping">
-                <ShoppingBagOutlinedIcon />
-
+              <div className='basket-shipping'>
                 <span>
-                  FREE SHIPPING ON ORDERS OVER{" "}
-                  <strong>$100</strong>
+                  {delivery === 0 ? (
+                    <>
+                      YOU QUALIFY FOR <strong>FREE DELIVERY</strong>
+                    </>
+                  ) : (
+                    <>
+                      FREE DELIVERY ON ORDERS OVER <strong>$200</strong>
+                    </>
+                  )}
                 </span>
-              </Box>
+              </div>
             </>
           )}
-        </Box>
-      </Menu>
-    </Box>
+        </div>
+      </Popover>
+    </>
   );
 }

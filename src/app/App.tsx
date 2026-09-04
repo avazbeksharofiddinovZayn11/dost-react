@@ -14,7 +14,6 @@ import HelpPage from "./screens/helpPage";
 import AuthenticationModal from "./components/auth";
 
 import useBasket from "./hooks/useBasket";
-import { T } from "../libs/types/common";
 import { Messages } from "../libs/config";
 import { sweetErrorHandling, sweetTopSuccessAlert } from "../libs/sweetAlert";
 import MemberService from "./services/MemberService";
@@ -44,7 +43,9 @@ function App() {
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = useBasket();
 
   const [signupOpen, setSignupOpen] = useState<boolean>(false);
+
   const [loginOpen, setLoginOpen] = useState<boolean>(false);
+
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
   const handleSignupOpen = () => {
@@ -79,7 +80,7 @@ function App() {
 
       await member.logout();
 
-      await sweetTopSuccessAlert("SUCCESS", 700);
+      await sweetTopSuccessAlert("SUCCESS", 500);
 
       setAuthMember(null);
       setAnchorEl(null);
@@ -114,35 +115,35 @@ function App() {
           onDeleteAll={onDeleteAll}
           setSignupOpen={setSignupOpen}
           setLoginOpen={setLoginOpen}
-          handleLogoutClick={handleLogoutClick}
           anchorEl={anchorEl}
+          handleLogoutClick={handleLogoutClick}
           handleCloseLogout={handleCloseLogout}
           handleLogoutRequest={handleLogoutRequest}
         />
       )}
 
       <Switch>
-        <Route exact path='/products'>
+        <Route path='/products'>
           <ProductsPage onAdd={onAdd} />
         </Route>
 
-        <Route exact path='/orders'>
+        <Route path='/orders'>
           <OrdersPage />
         </Route>
 
-        <Route exact path='/member-page'>
+        <Route path='/member-page'>
           <UserPage />
         </Route>
 
-        <Route exact path='/wishlist'>
-          <WishlistPage />
+        <Route path='/wishlist'>
+          <WishlistPage onAdd={onAdd} />
         </Route>
 
-        <Route exact path='/help'>
+        <Route path='/help'>
           <HelpPage />
         </Route>
 
-        <Route exact path='/'>
+        <Route path='/'>
           <HomePage />
         </Route>
       </Switch>

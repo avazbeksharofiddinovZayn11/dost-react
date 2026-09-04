@@ -1,51 +1,25 @@
 import { useEffect, useState } from "react";
-import {
-  Box,
-  Button,
-  Container,
-  Rating,
-  Stack,
-} from "@mui/material";
-import { useParams } from "react-router-dom";
-import { useSelector } from "react-redux";
-import { createSelector } from "reselect";
-import { Dispatch } from "@reduxjs/toolkit";
-import { useDispatch } from "react-redux";
-
+import { Box, Container, Rating, Stack, Button } from "@mui/material";
+import { useHistory, useParams } from "react-router-dom";
 import ProductService from "../../services/ProductService";
+import { Product } from "../../../libs/types/product";
+import { serverApi } from "../../../libs/config";
+import { CartItem } from "../../../libs/types/search";
 
-import {
-  retrieveChosenProduct,
-} from "./selector";
+interface ChosenProductProps {
+  onAdd: (item: CartItem) => void;
+}
 
-import {
-  setChosenProduct,
-} from "./slice";
-
-import {
-  Product,
-} from "../../../libs/types/product";
-
-import {
-  serverApi,
-} from "../../../libs/config";
-
-const chosenProductRetriever = createSelector(
-  retrieveChosenProduct,
-  (chosenProduct) => ({
-    chosenProduct,
-  })
-);
-
-export default function ChosenProduct() {
+export default function ChosenProduct({
+  onAdd,
+}: ChosenProductProps) {
   const { productId } =
     useParams<{ productId: string }>();
 
-  const dispatch = useDispatch<Dispatch>();
+  const history = useHistory();
 
-  const { chosenProduct } = useSelector(
-    chosenProductRetriever
-  );
+  const [product, setProduct] =
+    useState<Product | null>(null);
 
   const [image, setImage] = useState(0);
   const [size, setSize] = useState("M");
@@ -58,29 +32,28 @@ export default function ChosenProduct() {
     productService
       .getProduct(productId)
       .then((data: Product) => {
-        dispatch(setChosenProduct(data));
+        setProduct(data);
       })
       .catch((err) => {
         console.log(
           "CHOSEN PRODUCT ERROR:",
-          err
+          err,
         );
       });
-  }, [productId, dispatch]);
+  }, [productId]);
 
   useEffect(() => {
     setImage(0);
+    setQuantity(1);
   }, [productId]);
 
-  if (!chosenProduct) {
+  if (!product) {
     return (
       <Box className="chosen-product-empty">
         Product not found
       </Box>
     );
   }
-
-  const product = chosenProduct;
 
   const images =
     product.productImages &&
@@ -94,6 +67,26 @@ export default function ChosenProduct() {
   const imagePath = currentImage
     ? `${serverApi}/${currentImage}`
     : "";
+
+const cartItem: CartItem = {
+  _id: product._id,
+  productId: product._id,
+  name: product.productName,
+  price: product.productPrice,
+  quantity,
+  image: currentImage || "",
+  category: product.productCollection,
+};
+
+  const handleAddToCart = () => {
+    onAdd(cartItem);
+  };
+
+  const handleBuyNow = () => {
+    history.push("/orders", {
+      cartItems: [cartItem],
+    });
+  };
 
   return (
     <div className="chosen-product">
@@ -118,7 +111,7 @@ export default function ChosenProduct() {
             {images.map(
               (
                 item: string,
-                index: number
+                index: number,
               ) => (
                 <button
                   key={index}
@@ -134,12 +127,10 @@ export default function ChosenProduct() {
                 >
                   <img
                     src={`${serverApi}/${item}`}
-                    alt={
-                      product.productName
-                    }
+                    alt={product.productName}
                   />
                 </button>
-              )
+              ),
             )}
           </Box>
         </Box>
@@ -196,24 +187,28 @@ export default function ChosenProduct() {
             </Box>
 
             <Box className="chosen-sizes">
-              {["S", "M", "L", "XL", "XXL"].map(
-                (item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    className={
-                      size === item
-                        ? "active"
-                        : ""
-                    }
-                    onClick={() =>
-                      setSize(item)
-                    }
-                  >
-                    {item}
-                  </button>
-                )
-              )}
+              {[
+                "S",
+                "M",
+                "L",
+                "XL",
+                "XXL",
+              ].map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className={
+                    size === item
+                      ? "active"
+                      : ""
+                  }
+                  onClick={() =>
+                    setSize(item)
+                  }
+                >
+                  {item}
+                </button>
+              ))}
             </Box>
 
             <Box className="size-guide">
@@ -233,8 +228,8 @@ export default function ChosenProduct() {
                   setQuantity(
                     Math.max(
                       1,
-                      quantity - 1
-                    )
+                      quantity - 1,
+                    ),
                   )
                 }
               >
@@ -247,7 +242,7 @@ export default function ChosenProduct() {
                 type="button"
                 onClick={() =>
                   setQuantity(
-                    quantity + 1
+                    quantity + 1,
                   )
                 }
               >
@@ -260,11 +255,17 @@ export default function ChosenProduct() {
             className="product-buttons"
             direction="row"
           >
-            <Button className="cart-button">
+            <Button
+              className="cart-button"
+              onClick={handleAddToCart}
+            >
               ADD TO CART
             </Button>
 
-            <Button className="buy-button">
+            <Button
+              className="buy-button"
+              onClick={handleBuyNow}
+            >
               BUY NOW
             </Button>
           </Stack>

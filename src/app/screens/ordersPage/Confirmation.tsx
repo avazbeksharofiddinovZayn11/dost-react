@@ -3,6 +3,7 @@ import CheckIcon from "@mui/icons-material/Check";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
+import { useHistory } from "react-router-dom";
 import { retrieveConfirmation } from "./selector";
 
 const confirmationRetriever = createSelector(
@@ -15,7 +16,17 @@ export default function Confirmation() {
     confirmationRetriever,
   );
 
+  const history = useHistory();
+
   const order = Confirmation[0];
+
+  const handleBackToReview = () => {
+    history.push("/orders");
+  };
+
+  const handleContinueShopping = () => {
+    history.push("/products");
+  };
 
   return (
     <Box className="confirmation-card">
@@ -91,11 +102,17 @@ export default function Confirmation() {
       </div>
 
       <div className="confirmation-buttons">
-        <Button className="confirmation-back">
+        <Button
+          className="confirmation-back"
+          onClick={handleBackToReview}
+        >
           BACK TO REVIEW
         </Button>
 
-        <Button className="confirmation-shop">
+        <Button
+          className="confirmation-shop"
+          onClick={handleContinueShopping}
+        >
           CONTINUE SHOPPING
         </Button>
       </div>
